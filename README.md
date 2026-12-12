@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/masonlab-one/fbr-digital-invoicing/main/assets/logo.png" alt="MasonLab" width="96"></p>
+
 # FBR Digital Invoicing SDK
 
 [![CI](https://github.com/masonlab-one/fbr-digital-invoicing/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/masonlab-one/fbr-digital-invoicing/actions/workflows/ci.yml)
