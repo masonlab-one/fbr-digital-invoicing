@@ -19,22 +19,34 @@ public interface IFbrDiClient
     /// <summary>Asks FBR to validate without recording the invoice.</summary>
     Task<FbrResult<FbrInvoiceResponse>> ValidateInvoiceAsync(FbrInvoice invoice, CancellationToken cancellationToken = default);
 
+    /// <summary>Lists provinces (reference API).</summary>
     Task<FbrResult<IReadOnlyList<FbrProvince>>> GetProvincesAsync(CancellationToken cancellationToken = default);
+    /// <summary>Lists document types (reference API).</summary>
     Task<FbrResult<IReadOnlyList<FbrDocType>>> GetDocTypesAsync(CancellationToken cancellationToken = default);
+    /// <summary>Lists PCT/HS codes with descriptions (reference API).</summary>
     Task<FbrResult<IReadOnlyList<FbrHsCode>>> GetHsCodesAsync(CancellationToken cancellationToken = default);
+    /// <summary>Lists all SRO item codes (reference API).</summary>
     Task<FbrResult<IReadOnlyList<FbrSroItemCode>>> GetSroItemCodesAsync(CancellationToken cancellationToken = default);
+    /// <summary>Lists transaction (sale) types (reference API).</summary>
     Task<FbrResult<IReadOnlyList<FbrTransactionType>>> GetTransactionTypesAsync(CancellationToken cancellationToken = default);
+    /// <summary>Lists units of measure (reference API).</summary>
     Task<FbrResult<IReadOnlyList<FbrUom>>> GetUomsAsync(CancellationToken cancellationToken = default);
+    /// <summary>Lists SROs and schedules that apply to a rate on a date for a supplier province.</summary>
     Task<FbrResult<IReadOnlyList<FbrSroSchedule>>> GetSroScheduleAsync(int rateId, DateOnly date, int originationSupplierProvince, CancellationToken cancellationToken = default);
+    /// <summary>Lists rates for a transaction type on a date for a supplier province.</summary>
     Task<FbrResult<IReadOnlyList<FbrRate>>> GetSaleTypeRatesAsync(DateOnly date, int transactionTypeId, int originationSupplierProvince, CancellationToken cancellationToken = default);
+    /// <summary>Lists the units of measure FBR allows for a PCT/HS code.</summary>
     Task<FbrResult<IReadOnlyList<FbrUom>>> GetHsUomsAsync(string hsCode, int annexureId, CancellationToken cancellationToken = default);
+    /// <summary>Lists the items of an SRO on a date.</summary>
     Task<FbrResult<IReadOnlyList<FbrSroItemCode>>> GetSroItemsAsync(DateOnly date, int sroId, CancellationToken cancellationToken = default);
 
     /// <summary>STATL: is this NTN/CNIC active on the given date?</summary>
     Task<FbrResult<FbrTaxpayerStatus>> GetTaxpayerStatusAsync(string registrationNo, DateOnly date, CancellationToken cancellationToken = default);
+    /// <summary>Looks up whether an NTN or CNIC is registered or unregistered.</summary>
     Task<FbrResult<FbrRegistrationType>> GetRegistrationTypeAsync(string registrationNo, CancellationToken cancellationToken = default);
 }
 
+/// <summary>Default <see cref="IFbrDiClient"/> over a typed <see cref="HttpClient"/>. Never retries invoice posts.</summary>
 public sealed class FbrDiClient(HttpClient http, IOptions<FbrDiOptions> options) : IFbrDiClient
 {
     internal static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
@@ -45,9 +57,11 @@ public sealed class FbrDiClient(HttpClient http, IOptions<FbrDiOptions> options)
 
     private readonly FbrDiOptions _o = options.Value;
 
+    /// <inheritdoc />
     public Task<FbrResult<FbrInvoiceResponse>> PostInvoiceAsync(FbrInvoice invoice, CancellationToken cancellationToken = default) =>
         SendInvoiceAsync(FbrEndpoints.PostInvoice(_o.Environment), invoice, cancellationToken);
 
+    /// <inheritdoc />
     public Task<FbrResult<FbrInvoiceResponse>> ValidateInvoiceAsync(FbrInvoice invoice, CancellationToken cancellationToken = default) =>
         SendInvoiceAsync(FbrEndpoints.ValidateInvoice(_o.Environment), invoice, cancellationToken);
 
@@ -77,25 +91,36 @@ public sealed class FbrDiClient(HttpClient http, IOptions<FbrDiOptions> options)
         return result;
     }
 
+    /// <inheritdoc />
     public Task<FbrResult<IReadOnlyList<FbrProvince>>> GetProvincesAsync(CancellationToken cancellationToken = default) => GetListAsync<FbrProvince>(FbrEndpoints.Provinces, cancellationToken);
+    /// <inheritdoc />
     public Task<FbrResult<IReadOnlyList<FbrDocType>>> GetDocTypesAsync(CancellationToken cancellationToken = default) => GetListAsync<FbrDocType>(FbrEndpoints.DocTypes, cancellationToken);
+    /// <inheritdoc />
     public Task<FbrResult<IReadOnlyList<FbrHsCode>>> GetHsCodesAsync(CancellationToken cancellationToken = default) => GetListAsync<FbrHsCode>(FbrEndpoints.HsCodes, cancellationToken);
+    /// <inheritdoc />
     public Task<FbrResult<IReadOnlyList<FbrSroItemCode>>> GetSroItemCodesAsync(CancellationToken cancellationToken = default) => GetListAsync<FbrSroItemCode>(FbrEndpoints.SroItemCodes, cancellationToken);
+    /// <inheritdoc />
     public Task<FbrResult<IReadOnlyList<FbrTransactionType>>> GetTransactionTypesAsync(CancellationToken cancellationToken = default) => GetListAsync<FbrTransactionType>(FbrEndpoints.TransactionTypes, cancellationToken);
+    /// <inheritdoc />
     public Task<FbrResult<IReadOnlyList<FbrUom>>> GetUomsAsync(CancellationToken cancellationToken = default) => GetListAsync<FbrUom>(FbrEndpoints.Uoms, cancellationToken);
 
+    /// <inheritdoc />
     public Task<FbrResult<IReadOnlyList<FbrSroSchedule>>> GetSroScheduleAsync(int rateId, DateOnly date, int originationSupplierProvince, CancellationToken cancellationToken = default) =>
         GetListAsync<FbrSroSchedule>($"{FbrEndpoints.SroSchedule}?rate_id={rateId}&date={FbrDate(date)}&origination_supplier_csv={originationSupplierProvince}", cancellationToken);
 
+    /// <inheritdoc />
     public Task<FbrResult<IReadOnlyList<FbrRate>>> GetSaleTypeRatesAsync(DateOnly date, int transactionTypeId, int originationSupplierProvince, CancellationToken cancellationToken = default) =>
         GetListAsync<FbrRate>($"{FbrEndpoints.SaleTypeToRate}?date={FbrDate(date)}&transTypeId={transactionTypeId}&originationSupplier={originationSupplierProvince}", cancellationToken);
 
+    /// <inheritdoc />
     public Task<FbrResult<IReadOnlyList<FbrUom>>> GetHsUomsAsync(string hsCode, int annexureId, CancellationToken cancellationToken = default) =>
         GetListAsync<FbrUom>($"{FbrEndpoints.HsUom}?hs_code={Uri.EscapeDataString(hsCode)}&annexure_id={annexureId}", cancellationToken);
 
+    /// <inheritdoc />
     public Task<FbrResult<IReadOnlyList<FbrSroItemCode>>> GetSroItemsAsync(DateOnly date, int sroId, CancellationToken cancellationToken = default) =>
         GetListAsync<FbrSroItemCode>($"{FbrEndpoints.SroItem}?date={date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}&sro_id={sroId}", cancellationToken);
 
+    /// <inheritdoc />
     public async Task<FbrResult<FbrTaxpayerStatus>> GetTaxpayerStatusAsync(string registrationNo, DateOnly date, CancellationToken cancellationToken = default)
     {
         // The v1.12 spec labels STATL as GET but documents a JSON body; existing integrations POST it.
@@ -106,6 +131,7 @@ public sealed class FbrDiClient(HttpClient http, IOptions<FbrDiOptions> options)
         return await SendAsync<FbrTaxpayerStatus>(req, cancellationToken).ConfigureAwait(false);
     }
 
+    /// <inheritdoc />
     public async Task<FbrResult<FbrRegistrationType>> GetRegistrationTypeAsync(string registrationNo, CancellationToken cancellationToken = default)
     {
         using var req = new HttpRequestMessage(HttpMethod.Post, FbrEndpoints.RegistrationType)

@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
+/// <summary>Dependency injection registration for the FBR Digital Invoicing client.</summary>
 public static class FbrServiceCollectionExtensions
 {
     /// <summary>

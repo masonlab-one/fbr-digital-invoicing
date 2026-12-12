@@ -3,7 +3,18 @@ using System.Text;
 
 namespace MasonLab.Fbr.DigitalInvoicing.Qr;
 
-public enum QrErrorCorrection { Low, Medium, Quartile, High }
+/// <summary>QR error correction level. Higher levels survive more damage but hold less text.</summary>
+public enum QrErrorCorrection
+{
+    /// <summary>Recovers about 7% damage.</summary>
+    Low,
+    /// <summary>Recovers about 15% damage.</summary>
+    Medium,
+    /// <summary>Recovers about 25% damage.</summary>
+    Quartile,
+    /// <summary>Recovers about 30% damage.</summary>
+    High,
+}
 
 /// <summary>
 /// QR code fixed at version 2 (25 x 25 modules), as FBR DI requires on printed invoices,
@@ -12,7 +23,9 @@ public enum QrErrorCorrection { Low, Medium, Quartile, High }
 /// </summary>
 public sealed class FbrQrCode
 {
+    /// <summary>QR version FBR requires.</summary>
     public const int Version = 2;
+    /// <summary>Modules per side for version 2.</summary>
     public const int Size = 25;
     private const int TotalCodewords = 44;
     private static readonly int[] DataCodewordsByLevel = [34, 28, 22, 16]; // L, M, Q, H for version 2
@@ -20,8 +33,11 @@ public sealed class FbrQrCode
     private readonly bool[,] _modules = new bool[Size, Size];
     private readonly bool[,] _isFunction = new bool[Size, Size];
 
+    /// <summary>Error correction level used: the strongest that fits the text.</summary>
     public QrErrorCorrection ErrorCorrection { get; }
+    /// <summary>Mask pattern chosen (0 to 7).</summary>
     public int Mask { get; private set; }
+    /// <summary>The encoded text, normally the FBR invoice number.</summary>
     public string Text { get; }
 
     private FbrQrCode(string text, QrErrorCorrection ecl)

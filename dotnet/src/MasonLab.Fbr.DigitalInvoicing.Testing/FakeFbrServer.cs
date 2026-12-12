@@ -25,6 +25,7 @@ public sealed class FakeFbrServer(TimeProvider? timeProvider = null) : HttpMessa
     /// <summary>When true, every invoice runs through <see cref="FbrInvoiceValidator"/> and errors come back as FBR rejections.</summary>
     public bool Strict { get; init; } = true;
 
+    /// <summary>Which endpoints the fake serves: sandbox (*_sb) or production.</summary>
     public FbrEnvironment Environment { get; init; } = FbrEnvironment.Sandbox;
 
     /// <summary>Registration numbers the fake treats as active, registered taxpayers.</summary>
@@ -36,11 +37,13 @@ public sealed class FakeFbrServer(TimeProvider? timeProvider = null) : HttpMessa
     /// <summary>Invoices accepted by post, keyed by FBR invoice number. Use it to test reconciliation.</summary>
     public IReadOnlyDictionary<string, FbrInvoice> Posted => _posted;
 
+    /// <summary>Every request received, in order.</summary>
     public IList<HttpRequestMessage> Requests { get; } = new List<HttpRequestMessage>();
 
     /// <summary>Request bodies, in the same order as <see cref="Requests"/> (empty string for GET).</summary>
     public IList<string> RequestBodies { get; } = new List<string>();
 
+    /// <inheritdoc />
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         var bodyText = request.Content is null ? "" : await request.Content.ReadAsStringAsync(cancellationToken);
@@ -154,15 +157,21 @@ public sealed class FakeFbrServer(TimeProvider? timeProvider = null) : HttpMessa
 /// <summary>Small illustrative reference data. IDs are placeholders, not FBR's real codes.</summary>
 public static class SampleData
 {
-    public static readonly FbrProvince[] Provinces =
+    /// <summary>Provinces, by FBR's province names.</summary>
+    public static readonly IReadOnlyList<FbrProvince> Provinces =
     [
         new(1, "PUNJAB"), new(2, "SINDH"), new(3, "KHYBER PAKHTUNKHWA"), new(4, "BALOCHISTAN"),
         new(5, "CAPITAL TERRITORY"), new(6, "GILGIT BALTISTAN"), new(7, "AZAD JAMMU AND KASHMIR"),
     ];
 
-    public static readonly FbrUom[] Uoms = [new(1, "Numbers, pieces, units"), new(2, "MT"), new(3, "KG"), new(4, "KWH")];
-    public static readonly FbrDocType[] DocTypes = [new(4, "Sale Invoice"), new(9, "Debit Note")];
-    public static readonly FbrHsCode[] HsCodes = [new("0101.2100", "Pure-bred breeding horses"), new("7214.1010", "Steel bars")];
-    public static readonly FbrTransactionType[] TransactionTypes = [new(18, "Goods at standard rate (default)")];
-    public static readonly FbrRate[] Rates = [new(413, "18%", 18m)];
+    /// <summary>Units of measure.</summary>
+    public static readonly IReadOnlyList<FbrUom> Uoms = [new(1, "Numbers, pieces, units"), new(2, "MT"), new(3, "KG"), new(4, "KWH")];
+    /// <summary>Document types.</summary>
+    public static readonly IReadOnlyList<FbrDocType> DocTypes = [new(4, "Sale Invoice"), new(9, "Debit Note")];
+    /// <summary>PCT/HS codes.</summary>
+    public static readonly IReadOnlyList<FbrHsCode> HsCodes = [new("0101.2100", "Pure-bred breeding horses"), new("7214.1010", "Steel bars")];
+    /// <summary>Transaction (sale) types.</summary>
+    public static readonly IReadOnlyList<FbrTransactionType> TransactionTypes = [new(18, "Goods at standard rate (default)")];
+    /// <summary>Sale type rates.</summary>
+    public static readonly IReadOnlyList<FbrRate> Rates = [new(413, "18%", 18m)];
 }

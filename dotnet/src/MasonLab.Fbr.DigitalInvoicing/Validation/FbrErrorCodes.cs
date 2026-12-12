@@ -6,6 +6,7 @@ namespace MasonLab.Fbr.DigitalInvoicing.Validation;
 /// </summary>
 public static class FbrErrorCodes
 {
+    /// <summary>Sales error codes, keyed by FBR's four-digit code.</summary>
     public static readonly IReadOnlyDictionary<string, string> Sales = new Dictionary<string, string>
     {
         ["0001"] = "Seller is not registered for sales tax.",

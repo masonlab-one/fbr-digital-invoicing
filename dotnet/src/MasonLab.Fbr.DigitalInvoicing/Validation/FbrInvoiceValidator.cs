@@ -14,6 +14,10 @@ public static partial class FbrInvoiceValidator
     /// <summary>Tolerance, in rupees, when checking sales tax against value x rate.</summary>
     public const decimal TaxTolerance = 1m;
 
+    /// <summary>Checks an invoice against FBR's documented rules without calling FBR.</summary>
+    /// <param name="invoice">The invoice to check.</param>
+    /// <param name="environment">Sandbox requires a scenario ID; production warns if one is set.</param>
+    /// <returns>Every issue found; empty when the invoice passes.</returns>
     public static IReadOnlyList<ValidationIssue> Validate(FbrInvoice invoice, FbrEnvironment environment)
     {
         var issues = new List<ValidationIssue>();
@@ -117,6 +121,7 @@ public static partial class FbrInvoiceValidator
         }
     }
 
+    /// <summary>True when any issue is an <see cref="IssueSeverity.Error"/>.</summary>
     public static bool HasErrors(IEnumerable<ValidationIssue> issues) => issues.Any(i => i.Severity == IssueSeverity.Error);
 
     internal static bool IsNtnOrCnic(string? v) => v is { Length: 7 or 9 or 13 } && v.All(char.IsAsciiDigit);

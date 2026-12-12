@@ -6,6 +6,7 @@ namespace MasonLab.Fbr.DigitalInvoicing.Http;
 /// </summary>
 public interface IFbrTokenProvider
 {
+    /// <summary>Returns the bearer token to use for this call.</summary>
     /// <param name="sellerNtnCnic">Seller the call is made for, or null for reference-data calls.</param>
     ValueTask<string> GetTokenAsync(string? sellerNtnCnic, CancellationToken cancellationToken);
 }
@@ -13,12 +14,13 @@ public interface IFbrTokenProvider
 /// <summary>One token for every call. Fine for a single-seller app.</summary>
 public sealed class StaticFbrTokenProvider(string token) : IFbrTokenProvider
 {
+    /// <inheritdoc />
     public ValueTask<string> GetTokenAsync(string? sellerNtnCnic, CancellationToken cancellationToken) =>
         ValueTask.FromResult(token);
 }
 
 /// <summary>Adds "Authorization: Bearer ..." using <see cref="IFbrTokenProvider"/>.</summary>
-public sealed class FbrAuthHandler(IFbrTokenProvider tokens) : DelegatingHandler
+internal sealed class FbrAuthHandler(IFbrTokenProvider tokens) : DelegatingHandler
 {
     internal static readonly HttpRequestOptionsKey<string?> SellerKey = new("fbr.seller");
 
