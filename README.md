@@ -54,6 +54,10 @@ PRAL issues one token per seller NTN. Register your own `IFbrTokenProvider`; the
 
 FBR's API has no idempotency key. If a post times out after FBR recorded it, an automatic retry creates a duplicate invoice. The client reports `OutcomeUnknown` instead, so your app can reconcile first. Retrying reference-data GETs is safe; add your own resilience handler to the returned `IHttpClientBuilder` if you want it.
 
+### Using it with .NET Aspire
+
+Aspire's `ServiceDefaults` usually calls `ConfigureHttpClientDefaults(b => b.AddStandardResilienceHandler())`, which adds retries to **every** HttpClient, including POSTs. For FBR that can create duplicate invoices. Remove or replace that handler on this client so only reference-data GETs are retried.
+
 ### Development without a token
 
 ```csharp
