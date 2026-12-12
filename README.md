@@ -54,16 +54,6 @@ PRAL issues one token per seller NTN. Register your own `IFbrTokenProvider`; the
 
 FBR's API has no idempotency key. If a post times out after FBR recorded it, an automatic retry creates a duplicate invoice. The client reports `OutcomeUnknown` instead, so your app can reconcile first. Retrying reference-data GETs is safe; add your own resilience handler to the returned `IHttpClientBuilder` if you want it.
 
-### Using it inside a MasonLab template project
-
-The template's `ServiceDefaults` adds the standard resilience handler to **every** HttpClient, and that handler retries POST. For FBR that means duplicate invoices. Replace it on this client the same way the template does for Polar:
-
-```csharp
-services.AddFbrDigitalInvoicing(...).UseProviderResilience(o => { /* bounds */ }); // retries GETs only
-```
-
-The adapter lives in `Infrastructure/TaxReporting/Fbr/`, submits from a durable Wolverine message after the invoice commits (ADR-0006), registers the fake server as a provider stand-in (ADR-0049), and prints `FbrQrCode.ToPng()` through OnePdf's `Image(bytes)`.
-
 ### Development without a token
 
 ```csharp
