@@ -1,0 +1,47 @@
+{
+  "id": "SN009",
+  "name": "Purchase From Registered Cotton Ginners",
+  "description": "Purchases from registered cotton ginners, subject to specific rules under cotton trade taxation. May involve reverse charge or input tax mechanisms.",
+  "provenance": "Derived from inaat/fbr-digital-invoicing (MIT), which transcribes FBR's 'DI Scenarios Description for Sandbox Testing' v1.11. Header defaults (date, provinces, addresses) added by this kit. Not yet verified against the live FBR sandbox.",
+  "verifiedLive": false,
+  "invoice": {
+    "invoiceType": "Sale Invoice",
+    "invoiceDate": "2025-04-21",
+    "sellerNTNCNIC": "8885801",
+    "sellerBusinessName": "Company 8",
+    "sellerProvince": "Sindh",
+    "sellerAddress": "Karachi",
+    "buyerNTNCNIC": "2046004",
+    "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+    "buyerProvince": "Sindh",
+    "buyerAddress": "Karachi",
+    "buyerRegistrationType": "Registered",
+    "invoiceRefNo": "",
+    "scenarioId": "SN009",
+    "items": [
+      {
+        "hsCode": "0101.2100",
+        "productDescription": "test",
+        "rate": "18%",
+        "uoM": "Numbers, pieces, units",
+        "quantity": 0,
+        "totalValues": 2500,
+        "valueSalesExcludingST": 2500,
+        "fixedNotifiedValueOrRetailPrice": 0,
+        "salesTaxApplicable": 450,
+        "salesTaxWithheldAtSource": 0,
+        "extraTax": 0,
+        "furtherTax": 0,
+        "sroScheduleNo": "",
+        "fedPayable": 0,
+        "discount": 0,
+        "saleType": "Cotton ginners",
+        "sroItemSerialNo": ""
+      }
+    ]
+  },
+  "expect": {
+    "local": "valid",
+    "fake": "valid"
+  }
+}

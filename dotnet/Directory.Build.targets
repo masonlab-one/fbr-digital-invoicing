@@ -1,0 +1,27 @@
+<Project>
+  <!-- Product packages follow the MasonLab template's quality bar (ADR-0013, ADR-0029): analyzers on, ambient clock banned. -->
+  <ItemGroup Condition="!$(MSBuildProjectDirectory.Contains('tests'))">
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" PrivateAssets="all" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" />
+  </ItemGroup>
+
+  <!-- Shipped packages: public API is tracked in PublicAPI.*.txt (RS0016/RS0017), every public member is documented,
+       and each package carries the README and icon. -->
+  <PropertyGroup Condition="!$(MSBuildProjectDirectory.Contains('tests'))">
+    <IsPackable>true</IsPackable>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+  </PropertyGroup>
+  <ItemGroup Condition="!$(MSBuildProjectDirectory.Contains('tests'))">
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" PrivateAssets="all" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+    <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)icon.png" Pack="true" PackagePath="/" Visible="false" />
+  </ItemGroup>
+  <PropertyGroup Condition="$(MSBuildProjectDirectory.Contains('tests'))">
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+</Project>

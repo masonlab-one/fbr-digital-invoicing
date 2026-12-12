@@ -1,0 +1,10 @@
+MasonLab FBR Digital Invoicing SDK
+Copyright (c) 2026 MasonLab
+
+This is an unofficial project. It is not affiliated with, endorsed by, or
+supported by the Federal Board of Revenue (FBR) or PRAL.
+
+The sandbox scenario fixtures in kit/scenarios are derived from
+inaat/fbr-digital-invoicing (https://github.com/inaat/fbr-digital-invoicing),
+Copyright (c) 2025 Inayat Ullah, used under the MIT License, which in turn
+transcribes FBR's "DI Scenarios Description for Sandbox Testing".

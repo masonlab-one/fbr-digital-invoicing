@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>In-process fake FBR Digital Invoicing server for development and tests, with a strict mode that applies the SDK validator.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MasonLab.Fbr.DigitalInvoicing\MasonLab.Fbr.DigitalInvoicing.csproj" />
+  </ItemGroup>
+</Project>

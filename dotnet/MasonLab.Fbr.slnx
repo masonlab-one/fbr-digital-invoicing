@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MasonLab.Fbr.DigitalInvoicing.Qr/MasonLab.Fbr.DigitalInvoicing.Qr.csproj" />
+    <Project Path="src/MasonLab.Fbr.DigitalInvoicing.Testing/MasonLab.Fbr.DigitalInvoicing.Testing.csproj" />
+    <Project Path="src/MasonLab.Fbr.DigitalInvoicing/MasonLab.Fbr.DigitalInvoicing.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MasonLab.Fbr.DigitalInvoicing.Tests/MasonLab.Fbr.DigitalInvoicing.Tests.csproj" />
+  </Folder>
+</Solution>

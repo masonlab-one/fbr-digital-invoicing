@@ -1,0 +1,47 @@
+{
+  "id": "SN004",
+  "name": "Sale of Steel Scrap by Ship Breakers",
+  "description": "Ship breakers dismantle old ships and recover scrap steel, which they then sell. This scrap steel is often treated separately for tax purposes.",
+  "provenance": "Derived from inaat/fbr-digital-invoicing (MIT), which transcribes FBR's 'DI Scenarios Description for Sandbox Testing' v1.11. Header defaults (date, provinces, addresses) added by this kit. Not yet verified against the live FBR sandbox.",
+  "verifiedLive": false,
+  "invoice": {
+    "invoiceType": "Sale Invoice",
+    "invoiceDate": "2025-04-21",
+    "sellerNTNCNIC": "4130276175937",
+    "sellerBusinessName": "Company 8",
+    "sellerProvince": "Sindh",
+    "sellerAddress": "Karachi",
+    "buyerNTNCNIC": "3710505701479",
+    "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+    "buyerProvince": "Sindh",
+    "buyerAddress": "Karachi",
+    "buyerRegistrationType": "Unregistered",
+    "invoiceRefNo": "",
+    "scenarioId": "SN004",
+    "items": [
+      {
+        "hsCode": "7204.1010",
+        "productDescription": "Test item",
+        "rate": "18%",
+        "uoM": "MT",
+        "quantity": 1,
+        "totalValues": 0,
+        "valueSalesExcludingST": 175000,
+        "fixedNotifiedValueOrRetailPrice": 0,
+        "salesTaxApplicable": 31500,
+        "salesTaxWithheldAtSource": 0,
+        "extraTax": 0,
+        "furtherTax": 0,
+        "sroScheduleNo": "",
+        "fedPayable": 0,
+        "discount": 0,
+        "saleType": "Ship breaking",
+        "sroItemSerialNo": ""
+      }
+    ]
+  },
+  "expect": {
+    "local": "valid",
+    "fake": "valid"
+  }
+}

@@ -1,0 +1,17 @@
+#nullable enable
+const MasonLab.Fbr.DigitalInvoicing.Qr.FbrQrCode.Size = 25 -> int
+const MasonLab.Fbr.DigitalInvoicing.Qr.FbrQrCode.Version = 2 -> int
+MasonLab.Fbr.DigitalInvoicing.Qr.FbrQrCode
+MasonLab.Fbr.DigitalInvoicing.Qr.FbrQrCode.ErrorCorrection.get -> MasonLab.Fbr.DigitalInvoicing.Qr.QrErrorCorrection
+MasonLab.Fbr.DigitalInvoicing.Qr.FbrQrCode.IsDark(int x, int y) -> bool
+MasonLab.Fbr.DigitalInvoicing.Qr.FbrQrCode.Mask.get -> int
+MasonLab.Fbr.DigitalInvoicing.Qr.FbrQrCode.Text.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Qr.FbrQrCode.ToPng(int pixelsPerModule = 12) -> byte[]!
+MasonLab.Fbr.DigitalInvoicing.Qr.FbrQrCode.ToSvg(string! sizeCss = "1in") -> string!
+MasonLab.Fbr.DigitalInvoicing.Qr.QrErrorCorrection
+MasonLab.Fbr.DigitalInvoicing.Qr.QrErrorCorrection.High = 3 -> MasonLab.Fbr.DigitalInvoicing.Qr.QrErrorCorrection
+MasonLab.Fbr.DigitalInvoicing.Qr.QrErrorCorrection.Low = 0 -> MasonLab.Fbr.DigitalInvoicing.Qr.QrErrorCorrection
+MasonLab.Fbr.DigitalInvoicing.Qr.QrErrorCorrection.Medium = 1 -> MasonLab.Fbr.DigitalInvoicing.Qr.QrErrorCorrection
+MasonLab.Fbr.DigitalInvoicing.Qr.QrErrorCorrection.Quartile = 2 -> MasonLab.Fbr.DigitalInvoicing.Qr.QrErrorCorrection
+static MasonLab.Fbr.DigitalInvoicing.Qr.FbrQrCode.Capacity(MasonLab.Fbr.DigitalInvoicing.Qr.QrErrorCorrection ecl) -> int
+static MasonLab.Fbr.DigitalInvoicing.Qr.FbrQrCode.Encode(string! invoiceNumber, MasonLab.Fbr.DigitalInvoicing.Qr.QrErrorCorrection? errorCorrection = null) -> MasonLab.Fbr.DigitalInvoicing.Qr.FbrQrCode!

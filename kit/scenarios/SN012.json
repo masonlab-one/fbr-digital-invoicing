@@ -1,0 +1,47 @@
+{
+  "id": "SN012",
+  "name": "Sale Of Petroleum Products",
+  "description": "Petroleum products like petrol, diesel, or lubricants often have distinct sales tax rates or are subject to federal excise duties.",
+  "provenance": "Derived from inaat/fbr-digital-invoicing (MIT), which transcribes FBR's 'DI Scenarios Description for Sandbox Testing' v1.11. Header defaults (date, provinces, addresses) added by this kit. Not yet verified against the live FBR sandbox.",
+  "verifiedLive": false,
+  "invoice": {
+    "invoiceType": "Sale Invoice",
+    "invoiceDate": "2025-04-21",
+    "sellerNTNCNIC": "8885801",
+    "sellerBusinessName": "Company 8",
+    "sellerProvince": "Sindh",
+    "sellerAddress": "Karachi",
+    "buyerNTNCNIC": "1000000000000",
+    "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+    "buyerProvince": "Sindh",
+    "buyerAddress": "Karachi",
+    "buyerRegistrationType": "Unregistered",
+    "invoiceRefNo": "",
+    "scenarioId": "SN012",
+    "items": [
+      {
+        "hsCode": "0101.2100",
+        "productDescription": "TEST",
+        "rate": "1.43%",
+        "uoM": "Numbers, pieces, units",
+        "quantity": 123,
+        "totalValues": 132,
+        "valueSalesExcludingST": 100,
+        "fixedNotifiedValueOrRetailPrice": 0,
+        "salesTaxApplicable": 1.43,
+        "salesTaxWithheldAtSource": 2,
+        "extraTax": 0,
+        "furtherTax": 0,
+        "sroScheduleNo": "1450(I)/2021",
+        "fedPayable": 0,
+        "discount": 0,
+        "saleType": "Petroleum Products",
+        "sroItemSerialNo": "4"
+      }
+    ]
+  },
+  "expect": {
+    "local": "valid",
+    "fake": "valid"
+  }
+}

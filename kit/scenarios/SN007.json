@@ -1,0 +1,47 @@
+{
+  "id": "SN007",
+  "name": "Sale Of Zero-Rated Goods (Fifth Schedule)",
+  "description": "Zero-rated goods are those on which sales tax is charged at 0%. While the seller does not charge sales tax to the buyer, the seller can claim input tax credits.",
+  "provenance": "Derived from inaat/fbr-digital-invoicing (MIT), which transcribes FBR's 'DI Scenarios Description for Sandbox Testing' v1.11. Header defaults (date, provinces, addresses) added by this kit. Not yet verified against the live FBR sandbox.",
+  "verifiedLive": false,
+  "invoice": {
+    "invoiceType": "Sale Invoice",
+    "invoiceDate": "2025-04-21",
+    "sellerNTNCNIC": "8885801",
+    "sellerBusinessName": "Company 7",
+    "sellerProvince": "Sindh",
+    "sellerAddress": "Karachi",
+    "buyerNTNCNIC": "3710505701479",
+    "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+    "buyerProvince": "Sindh",
+    "buyerAddress": "Karachi",
+    "buyerRegistrationType": "Unregistered",
+    "invoiceRefNo": "",
+    "scenarioId": "SN007",
+    "items": [
+      {
+        "hsCode": "0101.2100",
+        "productDescription": "test",
+        "rate": "0%",
+        "uoM": "Numbers, pieces, units",
+        "quantity": 100,
+        "totalValues": 0,
+        "valueSalesExcludingST": 100,
+        "fixedNotifiedValueOrRetailPrice": 0,
+        "salesTaxApplicable": 0,
+        "salesTaxWithheldAtSource": 0,
+        "extraTax": 0,
+        "furtherTax": 0,
+        "sroScheduleNo": "327(I)/2008",
+        "fedPayable": 0,
+        "discount": 0,
+        "saleType": "Goods at zero-rate",
+        "sroItemSerialNo": "1"
+      }
+    ]
+  },
+  "expect": {
+    "local": "valid",
+    "fake": "valid"
+  }
+}

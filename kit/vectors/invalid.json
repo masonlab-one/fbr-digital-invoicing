@@ -1,0 +1,28 @@
+{
+  "description": "Each case applies 'set' (dot paths, numeric segments index arrays) to the base scenario's invoice, then expects the local validator to report 'rule' as an error. 'fbrErrorCode' is the FBR code the rule prevents (null if none).",
+  "cases": [
+    { "id": "bad-invoice-type", "base": "SN001", "set": { "invoiceType": "Invoice" }, "rule": "DI-HDR-001", "fbrErrorCode": "0003" },
+    { "id": "bad-date-format", "base": "SN001", "set": { "invoiceDate": "21/04/2025" }, "rule": "DI-HDR-002", "fbrErrorCode": "0005" },
+    { "id": "seller-ntn-letters", "base": "SN001", "set": { "sellerNTNCNIC": "88858O1" }, "rule": "DI-HDR-003", "fbrErrorCode": "0108" },
+    { "id": "seller-ntn-length", "base": "SN001", "set": { "sellerNTNCNIC": "88858011" }, "rule": "DI-HDR-003", "fbrErrorCode": "0108" },
+    { "id": "missing-seller-address", "base": "SN001", "set": { "sellerAddress": "" }, "rule": "DI-HDR-006", "fbrErrorCode": null },
+    { "id": "bad-registration-type", "base": "SN001", "set": { "buyerRegistrationType": "registered" }, "rule": "DI-HDR-010", "fbrErrorCode": "0053" },
+    { "id": "registered-buyer-without-ntn", "base": "SN001", "set": { "buyerNTNCNIC": "" }, "rule": "DI-HDR-011", "fbrErrorCode": "0002" },
+    { "id": "debit-note-without-ref", "base": "SN001", "set": { "invoiceType": "Debit Note", "invoiceRefNo": "" }, "rule": "DI-HDR-013", "fbrErrorCode": "0026" },
+    { "id": "sandbox-without-scenario", "base": "SN001", "set": { "scenarioId": null }, "rule": "DI-HDR-014", "fbrErrorCode": null },
+    { "id": "buyer-equals-seller", "base": "SN001", "set": { "buyerNTNCNIC": "8885801" }, "rule": "DI-HDR-016", "fbrErrorCode": "0058" },
+    { "id": "no-items", "base": "SN001", "set": { "items": [] }, "rule": "DI-ITM-000", "fbrErrorCode": null },
+    { "id": "hs-code-format", "base": "SN001", "set": { "items.0.hsCode": "01012100" }, "rule": "DI-ITM-001", "fbrErrorCode": "0019" },
+    { "id": "missing-rate", "base": "SN001", "set": { "items.0.rate": "" }, "rule": "DI-ITM-002", "fbrErrorCode": "0046" },
+    { "id": "missing-sale-type", "base": "SN001", "set": { "items.0.saleType": "" }, "rule": "DI-ITM-004", "fbrErrorCode": "0013" },
+    { "id": "negative-quantity", "base": "SN001", "set": { "items.0.quantity": -1 }, "rule": "DI-ITM-005", "fbrErrorCode": null },
+    { "id": "negative-discount", "base": "SN001", "set": { "items.0.discount": -1 }, "rule": "DI-ITM-006", "fbrErrorCode": null },
+    { "id": "reduced-rate-without-sro", "base": "SN005", "set": { "items.0.sroScheduleNo": "" }, "rule": "DI-ITM-007", "fbrErrorCode": "0077" },
+    { "id": "reduced-rate-without-serial", "base": "SN005", "set": { "items.0.sroItemSerialNo": "" }, "rule": "DI-ITM-008", "fbrErrorCode": "0078" },
+    { "id": "third-schedule-without-retail-price", "base": "SN008", "set": { "items.0.fixedNotifiedValueOrRetailPrice": 0 }, "rule": "DI-ITM-009", "fbrErrorCode": "0090" }
+  ],
+  "warnings": [
+    { "id": "tax-does-not-reconcile", "base": "SN001", "set": { "items.0.salesTaxApplicable": 150 }, "rule": "DI-ITM-010", "fbrErrorCode": "0104" },
+    { "id": "zero-quantity", "base": "SN001", "set": { "items.0.quantity": 0 }, "rule": "DI-ITM-011", "fbrErrorCode": "0098" }
+  ]
+}
