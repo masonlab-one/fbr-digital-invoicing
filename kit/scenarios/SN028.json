@@ -1,0 +1,47 @@
+{
+  "id": "SN028",
+  "name": "Sale of Goods at Reduced Rate to End Consumers by Retailers",
+  "description": "Certain essential goods, such as baby milk and books, are subject to a reduced tax rate lower than the standard 18% when sold to end consumers.",
+  "provenance": "Derived from inaat/fbr-digital-invoicing (MIT), which transcribes FBR's 'DI Scenarios Description for Sandbox Testing' v1.11. Header defaults (date, provinces, addresses) added by this kit. Not yet verified against the live FBR sandbox.",
+  "verifiedLive": false,
+  "invoice": {
+    "invoiceType": "Sale Invoice",
+    "invoiceDate": "2025-04-21",
+    "sellerNTNCNIC": "7000008",
+    "sellerBusinessName": "Company 8",
+    "sellerProvince": "Sindh",
+    "sellerAddress": "Karachi",
+    "buyerNTNCNIC": "1000000000000",
+    "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+    "buyerProvince": "Sindh",
+    "buyerAddress": "Karachi",
+    "buyerRegistrationType": "Registered",
+    "invoiceRefNo": "",
+    "scenarioId": "SN028",
+    "items": [
+      {
+        "hsCode": "0101.2100",
+        "productDescription": "TEST",
+        "rate": "1%",
+        "uoM": "Numbers, pieces, units",
+        "quantity": 0,
+        "totalValues": 0,
+        "valueSalesExcludingST": 0,
+        "fixedNotifiedValueOrRetailPrice": 100,
+        "salesTaxApplicable": 0,
+        "salesTaxWithheldAtSource": 0,
+        "extraTax": 0,
+        "furtherTax": 0,
+        "sroScheduleNo": "EIGHTH SCHEDULE Table 1",
+        "fedPayable": 0,
+        "discount": 0,
+        "saleType": "Goods at Reduced Rate",
+        "sroItemSerialNo": "70"
+      }
+    ]
+  },
+  "expect": {
+    "local": "valid",
+    "fake": "valid"
+  }
+}

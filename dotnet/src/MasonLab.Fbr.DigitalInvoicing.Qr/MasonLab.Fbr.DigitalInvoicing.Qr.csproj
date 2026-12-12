@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Dependency-free QR code (version 2, 25x25) for FBR Digital Invoicing invoice numbers, with SVG output. Unofficial; not affiliated with FBR or PRAL.</Description>
+  </PropertyGroup>
+</Project>

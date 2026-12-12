@@ -1,0 +1,47 @@
+{
+  "id": "SN003",
+  "name": "Sale of Steel (Melted and Re-Rolled) (Billets, Ingots and Long Bars)",
+  "description": "The steel sector is governed by strict traceability and sector-specific rules. These goods are commonly traded by re-rollers and manufacturers.",
+  "provenance": "Derived from inaat/fbr-digital-invoicing (MIT), which transcribes FBR's 'DI Scenarios Description for Sandbox Testing' v1.11. Header defaults (date, provinces, addresses) added by this kit. Not yet verified against the live FBR sandbox.",
+  "verifiedLive": false,
+  "invoice": {
+    "invoiceType": "Sale Invoice",
+    "invoiceDate": "2025-04-21",
+    "sellerNTNCNIC": "8885801",
+    "sellerBusinessName": "Company 7",
+    "sellerProvince": "Sindh",
+    "sellerAddress": "Karachi",
+    "buyerNTNCNIC": "3710505701479",
+    "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+    "buyerProvince": "Sindh",
+    "buyerAddress": "Karachi",
+    "buyerRegistrationType": "Unregistered",
+    "invoiceRefNo": "",
+    "scenarioId": "SN003",
+    "items": [
+      {
+        "hsCode": "7214.1010",
+        "productDescription": "Test item",
+        "rate": "18%",
+        "uoM": "MT",
+        "quantity": 1,
+        "totalValues": 0,
+        "valueSalesExcludingST": 205000.0,
+        "fixedNotifiedValueOrRetailPrice": 0,
+        "salesTaxApplicable": 36900,
+        "salesTaxWithheldAtSource": 0,
+        "extraTax": 0,
+        "furtherTax": 0,
+        "sroScheduleNo": "",
+        "fedPayable": 0,
+        "discount": 0,
+        "saleType": "Steel melting and re-rolling",
+        "sroItemSerialNo": ""
+      }
+    ]
+  },
+  "expect": {
+    "local": "valid",
+    "fake": "valid"
+  }
+}

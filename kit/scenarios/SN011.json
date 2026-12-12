@@ -1,0 +1,47 @@
+{
+  "id": "SN011",
+  "name": "Sale of Steel through Toll Manufacturing (Billets, Ingots and Long Bars)",
+  "description": "Toll manufacturing involves a third-party processing raw steel into finished billets, ingots, or long bars on behalf of another business.",
+  "provenance": "Derived from inaat/fbr-digital-invoicing (MIT), which transcribes FBR's 'DI Scenarios Description for Sandbox Testing' v1.11. Header defaults (date, provinces, addresses) added by this kit. Not yet verified against the live FBR sandbox.",
+  "verifiedLive": false,
+  "invoice": {
+    "invoiceType": "Sale Invoice",
+    "invoiceDate": "2025-04-21",
+    "sellerNTNCNIC": "4130276175937",
+    "sellerBusinessName": "Company 8",
+    "sellerProvince": "Sindh",
+    "sellerAddress": "Karachi",
+    "buyerNTNCNIC": "3710505701479",
+    "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+    "buyerProvince": "Sindh",
+    "buyerAddress": "Karachi",
+    "buyerRegistrationType": "Unregistered",
+    "invoiceRefNo": "",
+    "scenarioId": "SN011",
+    "items": [
+      {
+        "hsCode": "7214.9990",
+        "productDescription": "Test item",
+        "rate": "18%",
+        "uoM": "MT",
+        "quantity": 1,
+        "totalValues": 0,
+        "valueSalesExcludingST": 205000,
+        "fixedNotifiedValueOrRetailPrice": 0,
+        "salesTaxApplicable": 36900,
+        "salesTaxWithheldAtSource": 0,
+        "extraTax": 0,
+        "furtherTax": 0,
+        "sroScheduleNo": "",
+        "fedPayable": 0,
+        "discount": 0,
+        "saleType": "Toll Manufacturing",
+        "sroItemSerialNo": ""
+      }
+    ]
+  },
+  "expect": {
+    "local": "valid",
+    "fake": "valid"
+  }
+}
