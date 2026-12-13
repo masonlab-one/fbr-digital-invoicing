@@ -7,6 +7,9 @@ public API (tracked in each package's `PublicAPI.*.txt`) needs a new major versi
 
 ## [Unreleased]
 
+### Added
+- .NET 11 target (`net11.0`) in all three packages. Tests now run on .NET 8, 10 and 11.
+
 ## [0.1.0-preview] - 2026-12-13
 
 First preview. Verified offline against the conformance kit only; not yet run against the live FBR sandbox.
