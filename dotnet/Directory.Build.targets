@@ -1,5 +1,5 @@
 <Project>
-  <!-- Product packages follow the MasonLab template's quality bar (ADR-0013, ADR-0029): analyzers on, ambient clock banned. -->
+  <!-- Product packages: analyzers on, warnings as errors, ambient clock (DateTime.Now/UtcNow) banned in favour of TimeProvider. -->
   <ItemGroup Condition="!$(MSBuildProjectDirectory.Contains('tests'))">
     <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768" PrivateAssets="all" />
     <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" PrivateAssets="all" />

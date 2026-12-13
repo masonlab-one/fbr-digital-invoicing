@@ -97,7 +97,7 @@ public sealed class FbrQrCode
 
     /// <summary>
     /// Grayscale PNG with a 4-module quiet zone, <paramref name="pixelsPerModule"/> pixels per module.
-    /// For PDF engines that take image bytes (OnePdf's <c>Image(bytes)</c>); print it at 1 x 1 inch.
+    /// For PDF engines that take image bytes (QuestPDF, OnePdf, iText and similar); print it at 1 x 1 inch.
     /// </summary>
     public byte[] ToPng(int pixelsPerModule = 12)
     {
