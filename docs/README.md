@@ -26,9 +26,7 @@ step to its flow page; every page ends with links to the previous and next page 
 | 10 | [Architecture](architecture.md) | The three packages, the conformance kit, and how they fit together. |
 | 11 | [Release a version](flows/release.md) | How a tag on `main` becomes packages on nuget.org. |
 
-How the package works, from first install to every flow inside it. New here? Go to
-[Getting started](getting-started.md). The project [README](https://github.com/masonlab-one/fbr-invoicing#readme)
-has the short pitch and quick reference.
+## Terms
 
 - **DI:** FBR Digital Invoicing, the real-time invoice reporting API run by PRAL.
 - **PRAL token:** the bearer token PRAL issues per seller NTN, separately for sandbox and production.
