@@ -1,6 +1,6 @@
 # Develop without a token
 
-_Step 3 of 11 in the [reading order](../README.md#reading-order)._
+_Step 3 of 10 in the [reading order](../README.md#reading-order)._
 
 `FakeFbrServer` is an `HttpMessageHandler` that answers every DI endpoint in-process. Plug it in as the client's
 primary handler and the rest of your code runs unchanged, with no PRAL token and no network.

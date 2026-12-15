@@ -24,6 +24,8 @@ The QR encoder's output is also checked by decoding it with an independent reade
 
 ## Releasing (maintainers)
 
+The full release flow, with the checks each step runs, is in [RELEASING.md](https://github.com/masonlab-one/fbr-invoicing/blob/main/RELEASING.md).
+
 1. Move every line from each `PublicAPI.Unshipped.txt` into the matching `PublicAPI.Shipped.txt` (keep the `#nullable enable` header in both).
 2. Rename `[Unreleased]` in `CHANGELOG.md` to the new version and date, and add a fresh `[Unreleased]` section.
 3. Merge to `main`, then push a tag `vX.Y.Z` on `main`. The `release` workflow tests, packs and publishes to nuget.org after the `nuget` environment approval.

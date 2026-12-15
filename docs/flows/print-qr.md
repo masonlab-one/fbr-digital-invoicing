@@ -1,6 +1,6 @@
 # Print the QR code
 
-_Step 8 of 11 in the [reading order](../README.md#reading-order)._
+_Step 8 of 10 in the [reading order](../README.md#reading-order)._
 
 FBR requires the invoice number on the printed invoice with a QR code, version 2 (25 x 25 modules), about 1 x 1 inch.
 `FbrQrCode` encodes it with no dependencies.
@@ -39,4 +39,4 @@ Only the FBR invoice number is encoded, which is all that fits version 2 at a us
 <!-- nav -->
 - Previous: [Handle the result](handle-result.md)
 - [Documentation home](../README.md)
-- Next: [Run the conformance kit](conformance-kit.md)
+- Next: [API reference](../reference.md)

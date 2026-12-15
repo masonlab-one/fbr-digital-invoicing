@@ -22,9 +22,8 @@ step to its flow page; every page ends with links to the previous and next page 
 | 6 | [Post an invoice](flows/post-invoice.md) | From `FbrInvoice` to an FBR invoice number, step by step. |
 | 7 | [Handle the result](flows/handle-result.md) | Each `FbrFailureKind`, and what your app should do, including unknown outcomes. |
 | 8 | [Print the QR code](flows/print-qr.md) | `FbrQrCode`: version 2, error correction, SVG and PNG. |
-| 9 | [Run the conformance kit](flows/conformance-kit.md) | The 28 sandbox scenarios and rule vectors every SDK must pass. |
-| 10 | [Architecture](architecture.md) | The three packages, the conformance kit, and how they fit together. |
-| 11 | [Release a version](flows/release.md) | How a tag on `main` becomes packages on nuget.org. |
+| 9 | [API reference](reference.md) | Every public type, setting and option in one place, and the behaviour you can rely on. |
+| 10 | [Troubleshooting and FAQ](troubleshooting.md) | Fixes for the errors people hit first, and answers to common questions. |
 
 ## Terms
 

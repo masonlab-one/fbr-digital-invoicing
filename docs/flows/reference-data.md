@@ -1,6 +1,6 @@
 # Read reference data
 
-_Step 4 of 11 in the [reading order](../README.md#reading-order)._
+_Step 4 of 10 in the [reading order](../README.md#reading-order)._
 
 FBR publishes the codes an invoice must use: provinces, HS codes, units, transaction types, rates and SROs. The client
 exposes each endpoint as a method. All are read-only and safe to cache and retry.

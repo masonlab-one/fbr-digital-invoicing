@@ -1,6 +1,6 @@
 # Handle the result
 
-_Step 7 of 11 in the [reading order](../README.md#reading-order)._
+_Step 7 of 10 in the [reading order](../README.md#reading-order)._
 
 Every client method returns `FbrResult<T>`. Check `Succeeded`; otherwise `Failure` says what happened and what is safe
 to do next.
