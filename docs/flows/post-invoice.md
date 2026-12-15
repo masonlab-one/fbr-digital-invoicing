@@ -5,6 +5,83 @@ _Step 6 of 10 in the [reading order](../README.md#reading-order)._
 `PostInvoiceAsync(invoice)` reports a sale to FBR and returns the FBR invoice number to print. `ValidateInvoiceAsync`
 follows the same flow against FBR's validation endpoint, which checks without recording.
 
+## Example
+
+A complete program that validates an invoice with FBR (no record is made), posts it, and stores what FBR returns. It
+runs against the fake server; swap the registration for the sandbox when you have a token.
+
+```csharp
+using MasonLab.Fbr.DigitalInvoicing.Application;
+using MasonLab.Fbr.DigitalInvoicing.Domain;
+using MasonLab.Fbr.DigitalInvoicing.Testing;
+using Microsoft.Extensions.DependencyInjection;
+
+var services = new ServiceCollection();
+services.AddFbrDigitalInvoicing(o => o.BaseAddress = new Uri("https://fbr.fake/"), staticToken: "any")
+    .ConfigurePrimaryHttpMessageHandler(() => new FakeFbrServer());
+await using var provider = services.BuildServiceProvider();
+var fbr = provider.GetRequiredService<IFbrDiClient>();
+
+var invoice = SampleInvoice();
+
+// 1. Optional: ask FBR to check it without recording it.
+var check = await fbr.ValidateInvoiceAsync(invoice);
+Console.WriteLine($"Validate: {(check.Succeeded ? "valid" : check.Message)}");
+
+// 2. Report the sale. The client validates offline first (ValidateBeforeSend) and never retries a post.
+var result = await fbr.PostInvoiceAsync(invoice);
+if (result.Succeeded)
+{
+    var response = result.Value!;
+    // Store these with your invoice: the number goes on the printout and in the QR code.
+    Console.WriteLine($"FBR invoice number: {response.InvoiceNumber}");
+    Console.WriteLine($"Dated: {response.Dated}");
+}
+else
+{
+    Console.WriteLine($"{result.Failure}: {result.Message}");
+}
+
+static FbrInvoice SampleInvoice() => new()
+{
+    InvoiceType = InvoiceTypes.SaleInvoice,
+    InvoiceDate = "2026-12-15",
+    SellerNtnCnic = "8885801",
+    SellerBusinessName = "Company 8",
+    SellerProvince = "Sindh",
+    SellerAddress = "Karachi",
+    BuyerNtnCnic = "2046004",
+    BuyerBusinessName = "Fertilizer Manufacturer",
+    BuyerProvince = "Sindh",
+    BuyerAddress = "Karachi",
+    BuyerRegistrationType = BuyerRegistrationTypes.Registered,
+    InvoiceRefNo = "",
+    ScenarioId = "SN001", // sandbox only; remove in production
+    Items =
+    [
+        new FbrInvoiceItem
+        {
+            HsCode = "0101.2100",
+            ProductDescription = "Live horses",
+            Rate = "18%",
+            UoM = "Numbers, pieces, units",
+            Quantity = 400,
+            ValueSalesExcludingST = 1000m,
+            SalesTaxApplicable = 180m,
+            SaleType = FbrSaleTypes.StandardRate,
+            SroScheduleNo = "",
+            SroItemSerialNo = "",
+        },
+    ],
+};
+```
+
+```text
+Validate: valid
+FBR invoice number: 8885801DI1700000000002
+Dated: 2026-12-16 04:17:42
+```
+
 ## Flow
 
 ```mermaid

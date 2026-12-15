@@ -5,6 +5,66 @@ _Step 4 of 10 in the [reading order](../README.md#reading-order)._
 FBR publishes the codes an invoice must use: provinces, HS codes, units, transaction types, rates and SROs. The client
 exposes each endpoint as a method. All are read-only and safe to cache and retry.
 
+## Example
+
+Filling an invoice form from FBR's reference data, and checking the buyer before choosing the registration type.
+
+```csharp
+using MasonLab.Fbr.DigitalInvoicing.Application;
+using MasonLab.Fbr.DigitalInvoicing.Domain;
+using MasonLab.Fbr.DigitalInvoicing.Testing;
+using Microsoft.Extensions.DependencyInjection;
+
+var fake = new FakeFbrServer();
+fake.RegisteredTaxpayers.Add("2046004");                     // the fake's STATL and Get_Reg_Type answer from this set
+
+var services = new ServiceCollection();
+services.AddFbrDigitalInvoicing(o => o.BaseAddress = new Uri("https://fbr.fake/"), staticToken: "any")
+    .ConfigurePrimaryHttpMessageHandler(() => fake);
+await using var provider = services.BuildServiceProvider();
+var fbr = provider.GetRequiredService<IFbrDiClient>();
+
+var date = new DateOnly(2026, 12, 15);
+
+// Dropdowns. All of these are read-only: cache them (for example for a day) and retry freely.
+var provinces = (await fbr.GetProvincesAsync()).Value!;
+var transactionTypes = (await fbr.GetTransactionTypesAsync()).Value!;
+var hsCodes = (await fbr.GetHsCodesAsync()).Value!;
+
+var sindh = provinces.First(p => p.StateProvinceDesc.Equals("Sindh", StringComparison.OrdinalIgnoreCase));
+var goods = transactionTypes.First();
+Console.WriteLine($"{provinces.Count} provinces, {transactionTypes.Count} transaction types, {hsCodes.Count} HS codes");
+
+// Rates depend on the date, the transaction type and the seller's province.
+var rates = (await fbr.GetSaleTypeRatesAsync(date, goods.TransactionTypeId, sindh.StateProvinceCode)).Value!;
+Console.WriteLine("Rates: " + string.Join(", ", rates.Select(r => r.RateDesc)));
+
+// Units allowed for an HS code.
+var uoms = (await fbr.GetHsUomsAsync(hsCodes[0].HsCode, annexureId: 3)).Value!;
+Console.WriteLine($"{hsCodes[0].HsCode}: " + string.Join(", ", uoms.Select(u => u.Description)));
+
+// The buyer: registered and active?
+foreach (var ntn in new[] { "2046004", "9999999" })
+{
+    var registration = await fbr.GetRegistrationTypeAsync(ntn);
+    var status = await fbr.GetTaxpayerStatusAsync(ntn, date);
+    var type = registration.Succeeded && registration.Value!.RegistrationType == BuyerRegistrationTypes.Registered
+        ? BuyerRegistrationTypes.Registered
+        : BuyerRegistrationTypes.Unregistered;
+    Console.WriteLine($"{ntn}: {type}, active: {status.Value?.IsActive}");
+}
+```
+
+The fake server serves a small sample of each list; the real endpoints return the full lists.
+
+```text
+7 provinces, 1 transaction types, 2 HS codes
+Rates: 18%
+0101.2100: Numbers, pieces, units
+2046004: Registered, active: True
+9999999: Unregistered, active: False
+```
+
 ## Building an invoice line from reference data
 
 ```mermaid

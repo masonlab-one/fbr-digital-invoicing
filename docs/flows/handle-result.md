@@ -5,6 +5,97 @@ _Step 7 of 10 in the [reading order](../README.md#reading-order)._
 Every client method returns `FbrResult<T>`. Check `Succeeded`; otherwise `Failure` says what happened and what is safe
 to do next.
 
+## Example
+
+Every outcome of a post handled in one method. The fake server's `FailNextCalls` makes the unknown-outcome branch
+easy to try.
+
+```csharp
+using MasonLab.Fbr.DigitalInvoicing.Application;
+using MasonLab.Fbr.DigitalInvoicing.Application.Dtos;
+using MasonLab.Fbr.DigitalInvoicing.Domain;
+using MasonLab.Fbr.DigitalInvoicing.SharedKernel;
+using MasonLab.Fbr.DigitalInvoicing.Testing;
+using Microsoft.Extensions.DependencyInjection;
+
+var fake = new FakeFbrServer();
+var services = new ServiceCollection();
+services.AddFbrDigitalInvoicing(o => o.BaseAddress = new Uri("https://fbr.fake/"), staticToken: "any")
+    .ConfigurePrimaryHttpMessageHandler(() => fake);
+await using var provider = services.BuildServiceProvider();
+var fbr = provider.GetRequiredService<IFbrDiClient>();
+
+Console.WriteLine(Describe(await fbr.PostInvoiceAsync(SampleInvoice())));
+
+fake.FailNextCalls = 1;                                      // the next call gets a 503
+Console.WriteLine(Describe(await fbr.PostInvoiceAsync(SampleInvoice())));
+
+var broken = SampleInvoice() with { BuyerRegistrationType = "Maybe" };
+Console.WriteLine(Describe(await fbr.PostInvoiceAsync(broken)));
+
+static string Describe(FbrResult<FbrInvoiceResponse> result)
+{
+    if (result.Succeeded)
+    {
+        return $"Saved: {result.Value!.InvoiceNumber}";       // store it and print the QR code
+    }
+
+    if (result.OutcomeUnknown)
+    {
+        // Timeout or 5xx on a post: FBR may have recorded it. Keep RawBody, mark the invoice, never post again blindly.
+        return $"Outcome unknown ({result.Failure}, HTTP {(int?)result.HttpStatus}): reconcile before posting again";
+    }
+
+    return result.Failure switch
+    {
+        FbrFailureKind.LocalValidation or FbrFailureKind.Rejected =>   // fix the data, then post again
+            "Fix and resend: " + string.Join("; ", result.Issues.Select(i =>
+                $"{i.Field}: {i.Message}{(i.FbrErrorCode is null ? "" : $" [{i.FbrErrorCode}]")}")),
+        FbrFailureKind.Unauthorized => "Check the PRAL token for this seller and environment",
+        _ => $"Unexpected: {result.Message}",
+    };
+}
+
+static FbrInvoice SampleInvoice() => new()
+{
+    InvoiceType = InvoiceTypes.SaleInvoice,
+    InvoiceDate = "2026-12-15",
+    SellerNtnCnic = "8885801",
+    SellerBusinessName = "Company 8",
+    SellerProvince = "Sindh",
+    SellerAddress = "Karachi",
+    BuyerNtnCnic = "2046004",
+    BuyerBusinessName = "Fertilizer Manufacturer",
+    BuyerProvince = "Sindh",
+    BuyerAddress = "Karachi",
+    BuyerRegistrationType = BuyerRegistrationTypes.Registered,
+    InvoiceRefNo = "",
+    ScenarioId = "SN001", // sandbox only; remove in production
+    Items =
+    [
+        new FbrInvoiceItem
+        {
+            HsCode = "0101.2100",
+            ProductDescription = "Live horses",
+            Rate = "18%",
+            UoM = "Numbers, pieces, units",
+            Quantity = 400,
+            ValueSalesExcludingST = 1000m,
+            SalesTaxApplicable = 180m,
+            SaleType = FbrSaleTypes.StandardRate,
+            SroScheduleNo = "",
+            SroItemSerialNo = "",
+        },
+    ],
+};
+```
+
+```text
+Saved: 8885801DI1700000000001
+Outcome unknown (Transient, HTTP 503): reconcile before posting again
+Fix and resend: buyerRegistrationType: buyerRegistrationType must be "Registered" or "Unregistered". [0053]
+```
+
 ## Decision
 
 ```mermaid

@@ -5,6 +5,42 @@ _Step 8 of 10 in the [reading order](../README.md#reading-order)._
 FBR requires the invoice number on the printed invoice with a QR code, version 2 (25 x 25 modules), about 1 x 1 inch.
 `FbrQrCode` encodes it with no dependencies.
 
+## Example
+
+The three outputs for one FBR invoice number: SVG for HTML and PDF, PNG for image-only engines, and module by module
+for printers you draw on yourself.
+
+```csharp
+using System.Text;
+using MasonLab.Fbr.DigitalInvoicing.Qr;
+
+var invoiceNumber = "8885801DI1734250000123"; // from PostInvoiceAsync: result.Value!.InvoiceNumber
+var qr = FbrQrCode.Encode(invoiceNumber);
+
+// HTML or PDF from HTML: about one inch, as FBR asks.
+string svg = qr.ToSvg("1in");
+File.WriteAllText("fbr-qr.svg", svg);
+var html = $"<div class=\"fbr\"><img alt=\"FBR invoice {invoiceNumber}\" src=\"data:image/svg+xml;base64,{Convert.ToBase64String(Encoding.UTF8.GetBytes(svg))}\"></div>";
+
+// Image-only engines: 12 pixels per module is 300 px, crisp at 300 dpi for one inch.
+File.WriteAllBytes("fbr-qr.png", qr.ToPng(pixelsPerModule: 12));
+
+// Draw it yourself (thermal printer, PDF library without SVG): 25 x 25 modules, version 2.
+var text = new StringBuilder();
+for (var y = 0; y < FbrQrCode.Size; y++)
+{
+    for (var x = 0; x < FbrQrCode.Size; x++)
+    {
+        text.Append(qr.IsDark(x, y) ? "██" : "  ");
+    }
+    text.AppendLine();
+}
+Console.Write(text);
+
+Console.WriteLine($"Version {FbrQrCode.Version}, {FbrQrCode.Size}x{FbrQrCode.Size}, capacity at Medium: {FbrQrCode.Capacity(QrErrorCorrection.Medium)} bytes");
+Console.WriteLine(html.Length > 0);
+```
+
 ## Flow
 
 ```mermaid
