@@ -1,5 +1,5 @@
-using MasonLab.Fbr.DigitalInvoicing;
-using MasonLab.Fbr.DigitalInvoicing.Http;
+using MasonLab.Fbr.DigitalInvoicing.Application;
+using MasonLab.Fbr.DigitalInvoicing.Infrastructure;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 
