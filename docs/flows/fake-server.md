@@ -5,6 +5,103 @@ _Step 3 of 10 in the [reading order](../README.md#reading-order)._
 `FakeFbrServer` is an `HttpMessageHandler` that answers every DI endpoint in-process. Plug it in as the client's
 primary handler and the rest of your code runs unchanged, with no PRAL token and no network.
 
+## Example
+
+An xUnit test project that posts through the real client against the fake, then checks what was sent and recorded.
+Packages: `MasonLab.Fbr.DigitalInvoicing`, `MasonLab.Fbr.DigitalInvoicing.Testing`, `xunit.v3`.
+
+```csharp
+using MasonLab.Fbr.DigitalInvoicing.Application;
+using MasonLab.Fbr.DigitalInvoicing.Domain;
+using MasonLab.Fbr.DigitalInvoicing.Testing;
+using Microsoft.Extensions.DependencyInjection;
+using Xunit;
+
+public sealed class InvoicePostingTests
+{
+    [Fact]
+    public async Task Posting_records_the_invoice_once()
+    {
+        var fake = new FakeFbrServer { AcceptedToken = "test-token" }; // also proves the token wiring
+        var fbr = CreateClient(fake, "test-token");
+
+        var result = await fbr.PostInvoiceAsync(SampleInvoice());
+
+        Assert.True(result.Succeeded);
+        Assert.Single(fake.Posted);
+        Assert.True(fake.Posted.ContainsKey(result.Value!.InvoiceNumber!));
+        Assert.Contains("\"scenarioId\":\"SN001\"", fake.RequestBodies.Single());
+    }
+
+    [Fact]
+    public async Task A_503_on_post_is_an_unknown_outcome_and_is_not_retried()
+    {
+        var fake = new FakeFbrServer { FailNextCalls = 1 };
+        var fbr = CreateClient(fake, "any");
+
+        var result = await fbr.PostInvoiceAsync(SampleInvoice());
+
+        Assert.True(result.OutcomeUnknown);
+        Assert.Single(fake.Requests);   // no automatic retry
+        Assert.Empty(fake.Posted);
+    }
+
+    [Fact]
+    public async Task A_wrong_token_is_unauthorized()
+    {
+        var fbr = CreateClient(new FakeFbrServer { AcceptedToken = "right" }, "wrong");
+
+        var result = await fbr.PostInvoiceAsync(SampleInvoice());
+
+        Assert.Equal(MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind.Unauthorized, result.Failure);
+    }
+
+    private static IFbrDiClient CreateClient(FakeFbrServer fake, string token)
+    {
+        var services = new ServiceCollection();
+        services.AddFbrDigitalInvoicing(o => o.BaseAddress = new Uri("https://fbr.fake/"), token)
+            .ConfigurePrimaryHttpMessageHandler(() => fake);
+        return services.BuildServiceProvider().GetRequiredService<IFbrDiClient>();
+    }
+
+    private static FbrInvoice SampleInvoice() => new()
+    {
+        InvoiceType = InvoiceTypes.SaleInvoice,
+        InvoiceDate = "2026-12-15",
+        SellerNtnCnic = "8885801",
+        SellerBusinessName = "Company 8",
+        SellerProvince = "Sindh",
+        SellerAddress = "Karachi",
+        BuyerNtnCnic = "2046004",
+        BuyerBusinessName = "Fertilizer Manufacturer",
+        BuyerProvince = "Sindh",
+        BuyerAddress = "Karachi",
+        BuyerRegistrationType = BuyerRegistrationTypes.Registered,
+        InvoiceRefNo = "",
+        ScenarioId = "SN001", // sandbox only; remove in production
+        Items =
+        [
+            new FbrInvoiceItem
+            {
+                HsCode = "0101.2100",
+                ProductDescription = "Live horses",
+                Rate = "18%",
+                UoM = "Numbers, pieces, units",
+                Quantity = 400,
+                ValueSalesExcludingST = 1000m,
+                SalesTaxApplicable = 180m,
+                SaleType = FbrSaleTypes.StandardRate,
+                SroScheduleNo = "",
+                SroItemSerialNo = "",
+            },
+        ],
+    };
+}
+```
+
+Set `Strict = false` to accept invoices the validator would refuse, and pass a `TimeProvider` to fix the `dated`
+value in responses.
+
 ## Setup
 
 ```csharp

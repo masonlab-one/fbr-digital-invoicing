@@ -5,6 +5,69 @@ _Step 2 of 10 in the [reading order](../README.md#reading-order)._
 `services.AddFbrDigitalInvoicing(configure, staticToken)` sets up a typed `HttpClient` for `IFbrDiClient` and returns
 its `IHttpClientBuilder`.
 
+## Example
+
+A console app (the same calls work in ASP.NET Core) that registers the client three ways: against the fake server,
+with one PRAL token, and with a token per seller.
+
+```csharp
+using MasonLab.Fbr.DigitalInvoicing.Application;
+using MasonLab.Fbr.DigitalInvoicing.Domain;
+using MasonLab.Fbr.DigitalInvoicing.Testing;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+
+var builder = Host.CreateApplicationBuilder(args);
+var mode = builder.Configuration["Fbr:Mode"] ?? "Fake";
+
+switch (mode)
+{
+    case "Fake": // development and tests: no token, no network
+        builder.Services.AddFbrDigitalInvoicing(o => o.BaseAddress = new Uri("https://fbr.fake/"), staticToken: "any")
+            .ConfigurePrimaryHttpMessageHandler(() => new FakeFbrServer());
+        break;
+
+    case "Sandbox": // one seller, the PRAL sandbox token from configuration or a secret store
+        builder.Services.AddFbrDigitalInvoicing(
+            o =>
+            {
+                o.Environment = FbrEnvironment.Sandbox;
+                o.Timeout = TimeSpan.FromSeconds(20);
+            },
+            staticToken: builder.Configuration["Fbr:Token"]);
+        break;
+
+    case "Production": // many sellers: register your provider first, it wins over staticToken
+        builder.Services.AddSingleton<IFbrTokenProvider, SecretStoreTokenProvider>();
+        builder.Services.AddFbrDigitalInvoicing(o => o.Environment = FbrEnvironment.Production);
+        break;
+}
+
+using var host = builder.Build();
+var fbr = host.Services.GetRequiredService<IFbrDiClient>();
+
+var provinces = await fbr.GetProvincesAsync();
+Console.WriteLine(provinces.Succeeded ? $"{provinces.Value!.Count} provinces" : provinces.Message);
+
+// Looks up the PRAL token for each seller NTN, for example from Azure Key Vault or your database.
+internal sealed class SecretStoreTokenProvider(Microsoft.Extensions.Configuration.IConfiguration configuration) : IFbrTokenProvider
+{
+    public ValueTask<string> GetTokenAsync(string? sellerNtnCnic, CancellationToken cancellationToken)
+    {
+        // Reference-data calls pass null: any valid token will do.
+        var key = sellerNtnCnic is null ? "Fbr:Tokens:Default" : $"Fbr:Tokens:{sellerNtnCnic}";
+        return ValueTask.FromResult(configuration[key] ?? throw new InvalidOperationException($"No PRAL token for {sellerNtnCnic}."));
+    }
+}
+```
+
+```text
+7 provinces
+```
+
+Retries are safe on reference data only. To add them, put a resilience handler on the returned `IHttpClientBuilder`
+and limit it to `GET`; never retry invoice posts (see [Handle the result](handle-result.md)).
+
 ## Flow
 
 ```mermaid
