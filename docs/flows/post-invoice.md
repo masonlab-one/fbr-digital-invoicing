@@ -1,6 +1,6 @@
 # Post an invoice
 
-_Step 6 of 11 in the [reading order](../README.md#reading-order)._
+_Step 6 of 10 in the [reading order](../README.md#reading-order)._
 
 `PostInvoiceAsync(invoice)` reports a sale to FBR and returns the FBR invoice number to print. `ValidateInvoiceAsync`
 follows the same flow against FBR's validation endpoint, which checks without recording.
@@ -13,7 +13,7 @@ sequenceDiagram
     participant App
     participant C as FbrDiClient
     participant V as FbrInvoiceValidator
-    participant H as FbrAuthHandler
+    participant H as Token handler
     participant FBR as FBR gateway
 
     App->>C: PostInvoiceAsync(invoice, ct)

@@ -8,6 +8,7 @@
 [![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4)](https://dotnet.microsoft.com/)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/fbr-invoicing#license)
 [![FBR scenarios](https://img.shields.io/badge/FBR%20scenarios-28%2F28%20offline-brightgreen)](https://github.com/masonlab-one/fbr-invoicing/blob/main/kit/README.md)
+[![Docs](https://img.shields.io/badge/docs-docs.masonlab.one-2563EB)](https://docs.masonlab.one/packages/fbr-invoicing/)
 
 Free, open-source SDK for Pakistan's **FBR Digital Invoicing (DI)** API (spec v1.12), so any app can send invoices to FBR in real time without paying an integration vendor.
 

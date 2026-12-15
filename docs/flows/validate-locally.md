@@ -1,6 +1,6 @@
 # Validate before sending
 
-_Step 5 of 11 in the [reading order](../README.md#reading-order)._
+_Step 5 of 10 in the [reading order](../README.md#reading-order)._
 
 `FbrInvoiceValidator.Validate(invoice, environment)` checks an invoice offline and returns every issue at once. The
 client runs it before each post or validate call unless `ValidateBeforeSend` is off, and the fake server runs it in

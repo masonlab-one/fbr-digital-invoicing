@@ -16,7 +16,7 @@
     <Copyright>Copyright (c) MasonLab contributors</Copyright>
     <RepositoryUrl>https://github.com/masonlab-one/fbr-invoicing</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageProjectUrl>https://github.com/masonlab-one/fbr-invoicing</PackageProjectUrl>
+    <PackageProjectUrl>https://docs.masonlab.one/packages/fbr-invoicing/</PackageProjectUrl>
     <PackageReleaseNotes>https://github.com/masonlab-one/fbr-invoicing/blob/main/CHANGELOG.md</PackageReleaseNotes>
     <!-- Source Link (built into the .NET SDK), symbols and reproducible builds. -->
     <PublishRepositoryUrl>true</PublishRepositoryUrl>

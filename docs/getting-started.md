@@ -1,10 +1,16 @@
 # Getting started
 
-_Step 1 of 11 in the [reading order](README.md#reading-order)._
+_Step 1 of 10 in the [reading order](README.md#reading-order)._
 
 Start here. This page takes an app from install to a posted invoice with its QR code printed, first against the
 in-process fake and then against FBR, and links each step to the page that explains it in depth. Read it top to bottom
 once; then use the flow pages as reference.
+
+## Requirements
+
+- .NET 10 or .NET 11.
+- A PRAL token for each seller NTN, separately for sandbox and production. Until you have one, the fake server
+  in `MasonLab.Fbr.DigitalInvoicing.Testing` stands in for FBR.
 
 ## The journey
 
@@ -87,14 +93,14 @@ Details: [Print the QR code](flows/print-qr.md).
 services.AddFbrDigitalInvoicing(o => o.Environment = FbrEnvironment.Sandbox, staticToken: pralSandboxToken);
 ```
 
-Sandbox invoices need a `scenarioId` (`SN001` to `SN028`); run them all with the
-[conformance kit](flows/conformance-kit.md). For production, set `Environment = Production`, remove `scenarioId`,
+Sandbox invoices need a `scenarioId` (`SN001` to `SN028`). A sample invoice for every scenario is in the repository's
+[kit/scenarios](https://github.com/masonlab-one/fbr-invoicing/tree/main/kit/scenarios) folder. For production, set
+`Environment = Production`, remove `scenarioId`,
 and register an `IFbrTokenProvider` if you have more than one seller.
 
 ## Where to go next
 
-- How the pieces fit: [Architecture](architecture.md).
-- Shipping a change to the SDK itself: [Release a version](flows/release.md).
+- Every public type in one place: [API reference](reference.md).
 
 ---
 

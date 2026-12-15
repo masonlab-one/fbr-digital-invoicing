@@ -1,6 +1,6 @@
 # Register the client
 
-_Step 2 of 11 in the [reading order](../README.md#reading-order)._
+_Step 2 of 10 in the [reading order](../README.md#reading-order)._
 
 `services.AddFbrDigitalInvoicing(configure, staticToken)` sets up a typed `HttpClient` for `IFbrDiClient` and returns
 its `IHttpClientBuilder`.
@@ -19,10 +19,10 @@ sequenceDiagram
     opt staticToken given
         Ext->>DI: TryAddSingleton<IFbrTokenProvider>(StaticFbrTokenProvider)
     end
-    Ext->>DI: TryAddTransient<FbrAuthHandler>
+    Ext->>DI: add the token handler
     Ext->>DI: AddHttpClient<IFbrDiClient, FbrDiClient>
     Note right of DI: BaseAddress from options,<br/>HttpClient.Timeout = infinite<br/>(the client applies its own per call)
-    Ext->>DI: AddHttpMessageHandler<FbrAuthHandler>
+    Ext->>DI: put the token handler on the client
     Ext-->>App: IHttpClientBuilder
 ```
 
@@ -40,7 +40,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant C as FbrDiClient
-    participant H as FbrAuthHandler
+    participant H as Token handler
     participant P as IFbrTokenProvider (yours)
     participant FBR
 

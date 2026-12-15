@@ -1,6 +1,4 @@
-# Release a version
-
-_Step 11 of 11 in the [reading order](../README.md#reading-order)._
+# Releasing
 
 How a change reaches nuget.org. All three packages are released together, with the same version.
 
@@ -46,9 +44,3 @@ sequenceDiagram
 - The CLA must be signed before a contribution is merged.
 - The `nuget` environment needs a maintainer's approval. No API key is stored.
 - A version on nuget.org cannot be deleted, only unlisted.
-
----
-
-<!-- nav -->
-- Previous: [Architecture](../architecture.md)
-- [Documentation home](../README.md)
