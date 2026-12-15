@@ -23,5 +23,5 @@ First preview. Verified offline against the conformance kit only; not yet run ag
 - Source Link, symbol packages (`.snupkg`), deterministic CI builds, package README and icon.
 - SECURITY.md, CLA.md and this changelog.
 
-[Unreleased]: https://github.com/masonlab-one/fbr-digital-invoicing/compare/v0.1.0-preview...HEAD
-[0.1.0-preview]: https://github.com/masonlab-one/fbr-digital-invoicing/releases/tag/v0.1.0-preview
+[Unreleased]: https://github.com/masonlab-one/fbr-invoicing/compare/v0.1.0-preview...HEAD
+[0.1.0-preview]: https://github.com/masonlab-one/fbr-invoicing/releases/tag/v0.1.0-preview

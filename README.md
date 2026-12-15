@@ -1,13 +1,13 @@
-<p align="center"><img src="https://raw.githubusercontent.com/masonlab-one/fbr-digital-invoicing/main/assets/logo.png" alt="MasonLab" width="96"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/masonlab-one/fbr-invoicing/main/assets/logo.png" alt="MasonLab" width="96"></p>
 
 # FBR Digital Invoicing SDK
 
-[![CI](https://github.com/masonlab-one/fbr-digital-invoicing/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/masonlab-one/fbr-digital-invoicing/actions/workflows/ci.yml)
+[![CI](https://github.com/masonlab-one/fbr-invoicing/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/masonlab-one/fbr-invoicing/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/vpre/MasonLab.Fbr.DigitalInvoicing?label=NuGet)](https://www.nuget.org/packages/MasonLab.Fbr.DigitalInvoicing)
 [![NuGet downloads](https://img.shields.io/nuget/dt/MasonLab.Fbr.DigitalInvoicing?label=downloads)](https://www.nuget.org/packages/MasonLab.Fbr.DigitalInvoicing)
 [![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%2010.0%20%7C%2011.0-512BD4)](https://dotnet.microsoft.com/)
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/fbr-digital-invoicing#license)
-[![FBR scenarios](https://img.shields.io/badge/FBR%20scenarios-28%2F28%20offline-brightgreen)](https://github.com/masonlab-one/fbr-digital-invoicing/blob/main/kit/README.md)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/fbr-invoicing#license)
+[![FBR scenarios](https://img.shields.io/badge/FBR%20scenarios-28%2F28%20offline-brightgreen)](https://github.com/masonlab-one/fbr-invoicing/blob/main/kit/README.md)
 
 Free, open-source SDK for Pakistan's **FBR Digital Invoicing (DI)** API (spec v1.12), so any app can send invoices to FBR in real time without paying an integration vendor.
 
@@ -78,4 +78,4 @@ Strict mode (the default) applies the same validator and answers with FBR-shaped
 
 ## License
 
-Dual-licensed under [MIT](https://github.com/masonlab-one/fbr-digital-invoicing/blob/main/LICENSE-MIT) or [Apache-2.0](https://github.com/masonlab-one/fbr-digital-invoicing/blob/main/LICENSE-APACHE), at your option. Contributions require signing the CLA (see CONTRIBUTING.md).
+Dual-licensed under [MIT](https://github.com/masonlab-one/fbr-invoicing/blob/main/LICENSE-MIT) or [Apache-2.0](https://github.com/masonlab-one/fbr-invoicing/blob/main/LICENSE-APACHE), at your option. Contributions require signing the CLA (see CONTRIBUTING.md).
