@@ -1,6 +1,8 @@
-using MasonLab.Fbr.DigitalInvoicing.Http;
+using MasonLab.Fbr.DigitalInvoicing.SharedKernel;
+using MasonLab.Fbr.DigitalInvoicing.Domain;
+using MasonLab.Fbr.DigitalInvoicing.Application;
+using MasonLab.Fbr.DigitalInvoicing.Application.Validators;
 using MasonLab.Fbr.DigitalInvoicing.Testing;
-using MasonLab.Fbr.DigitalInvoicing.Validation;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace MasonLab.Fbr.DigitalInvoicing.Tests;
@@ -108,7 +110,7 @@ public class ConformanceTests
     {
         var (client, _) = Create();
         var original = await client.PostInvoiceAsync(Kit.Scenario("SN001"));
-        var note = Kit.Scenario("SN001") with { InvoiceType = Models.InvoiceTypes.DebitNote, InvoiceRefNo = original.Value!.InvoiceNumber! };
+        var note = Kit.Scenario("SN001") with { InvoiceType = InvoiceTypes.DebitNote, InvoiceRefNo = original.Value!.InvoiceNumber! };
         Assert.True((await client.PostInvoiceAsync(note)).Succeeded);
 
         var orphan = note with { InvoiceRefNo = "0000000DI1" };

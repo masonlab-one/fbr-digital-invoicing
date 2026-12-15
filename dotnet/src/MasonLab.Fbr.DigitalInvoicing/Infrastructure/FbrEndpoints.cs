@@ -1,4 +1,6 @@
-namespace MasonLab.Fbr.DigitalInvoicing.Http;
+using MasonLab.Fbr.DigitalInvoicing.Domain;
+
+namespace MasonLab.Fbr.DigitalInvoicing.Infrastructure;
 
 internal static class FbrEndpoints
 {

@@ -1,6 +1,7 @@
+using MasonLab.Fbr.DigitalInvoicing.Domain;
+using MasonLab.Fbr.DigitalInvoicing.Infrastructure;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using MasonLab.Fbr.DigitalInvoicing.Models;
 
 namespace MasonLab.Fbr.DigitalInvoicing.Tests;
 
