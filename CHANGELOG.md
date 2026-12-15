@@ -13,6 +13,15 @@ public API (tracked in each package's `PublicAPI.*.txt`) needs a new major versi
 ### Removed
 - **Breaking:** .NET 8 is no longer a target, since its support ended on 10 November 2026. The package now targets .NET 10 and 11. `Microsoft.Extensions.Http` and `Microsoft.Extensions.Options` floors move from 8.0 to 10.0.16.
 
+### Changed
+- **Breaking:** `MasonLab.Fbr.DigitalInvoicing` types moved into layer namespaces. Replace the old `using` lines:
+  - `MasonLab.Fbr.DigitalInvoicing.SharedKernel`: `FbrResult<T>`, `FbrFailureKind`, `ValidationIssue`, `IssueSeverity`.
+  - `MasonLab.Fbr.DigitalInvoicing.Domain`: `FbrInvoice`, `FbrInvoiceItem`, `InvoiceTypes`, `BuyerRegistrationTypes`, `FbrSaleTypes`, `FbrErrorCodes`, `FbrEnvironment`.
+  - `MasonLab.Fbr.DigitalInvoicing.Application`: `IFbrDiClient`, `IFbrTokenProvider`; reference and response records in `.Application.Dtos`; `FbrInvoiceValidator` in `.Application.Validators`.
+  - `MasonLab.Fbr.DigitalInvoicing.Infrastructure`: `FbrDiClient`, `FbrDiOptions`, `StaticFbrTokenProvider`.
+  - `AddFbrDigitalInvoicing` stays in `Microsoft.Extensions.DependencyInjection`.
+- One type per file across all packages, checked by tests.
+
 ## [0.1.0-preview] - 2026-12-13
 
 First preview. Verified offline against the conformance kit only; not yet run against the live FBR sandbox.

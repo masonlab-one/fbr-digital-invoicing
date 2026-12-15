@@ -1,409 +1,409 @@
 #nullable enable
-const MasonLab.Fbr.DigitalInvoicing.Models.BuyerRegistrationTypes.Registered = "Registered" -> string!
-const MasonLab.Fbr.DigitalInvoicing.Models.BuyerRegistrationTypes.Unregistered = "Unregistered" -> string!
-const MasonLab.Fbr.DigitalInvoicing.Models.InvoiceTypes.DebitNote = "Debit Note" -> string!
-const MasonLab.Fbr.DigitalInvoicing.Models.InvoiceTypes.SaleInvoice = "Sale Invoice" -> string!
-const MasonLab.Fbr.DigitalInvoicing.Validation.FbrInvoiceValidator.TaxTolerance = 1 -> decimal
-const MasonLab.Fbr.DigitalInvoicing.Validation.FbrSaleTypes.Exempt = "Exempt goods" -> string!
-const MasonLab.Fbr.DigitalInvoicing.Validation.FbrSaleTypes.ReducedRate = "Goods at Reduced Rate" -> string!
-const MasonLab.Fbr.DigitalInvoicing.Validation.FbrSaleTypes.Sro297Of2023 = "Goods as per SRO.297(|)/2023" -> string!
-const MasonLab.Fbr.DigitalInvoicing.Validation.FbrSaleTypes.StandardRate = "Goods at standard rate (default)" -> string!
-const MasonLab.Fbr.DigitalInvoicing.Validation.FbrSaleTypes.ThirdSchedule = "3rd Schedule Goods" -> string!
-const MasonLab.Fbr.DigitalInvoicing.Validation.FbrSaleTypes.ZeroRate = "Goods at zero-rate" -> string!
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.FbrDiClient(System.Net.Http.HttpClient! http, Microsoft.Extensions.Options.IOptions<MasonLab.Fbr.DigitalInvoicing.FbrDiOptions!>! options) -> void
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.GetDocTypesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.GetHsCodesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.GetHsUomsAsync(string! hsCode, int annexureId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrUom!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.GetProvincesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.GetRegistrationTypeAsync(string! registrationNo, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType!>!>!
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.GetSaleTypeRatesAsync(System.DateOnly date, int transactionTypeId, int originationSupplierProvince, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrRate!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.GetSroItemCodesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.GetSroItemsAsync(System.DateOnly date, int sroId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.GetSroScheduleAsync(int rateId, System.DateOnly date, int originationSupplierProvince, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.GetTaxpayerStatusAsync(string! registrationNo, System.DateOnly date, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus!>!>!
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.GetTransactionTypesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.GetUomsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrUom!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.PostInvoiceAsync(MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice! invoice, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse!>!>!
-MasonLab.Fbr.DigitalInvoicing.FbrDiClient.ValidateInvoiceAsync(MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice! invoice, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse!>!>!
-MasonLab.Fbr.DigitalInvoicing.FbrDiOptions
-MasonLab.Fbr.DigitalInvoicing.FbrDiOptions.BaseAddress.get -> System.Uri!
-MasonLab.Fbr.DigitalInvoicing.FbrDiOptions.BaseAddress.set -> void
-MasonLab.Fbr.DigitalInvoicing.FbrDiOptions.Environment.get -> MasonLab.Fbr.DigitalInvoicing.FbrEnvironment
-MasonLab.Fbr.DigitalInvoicing.FbrDiOptions.Environment.set -> void
-MasonLab.Fbr.DigitalInvoicing.FbrDiOptions.FbrDiOptions() -> void
-MasonLab.Fbr.DigitalInvoicing.FbrDiOptions.Timeout.get -> System.TimeSpan
-MasonLab.Fbr.DigitalInvoicing.FbrDiOptions.Timeout.set -> void
-MasonLab.Fbr.DigitalInvoicing.FbrDiOptions.ValidateBeforeSend.get -> bool
-MasonLab.Fbr.DigitalInvoicing.FbrDiOptions.ValidateBeforeSend.set -> void
-MasonLab.Fbr.DigitalInvoicing.FbrEnvironment
-MasonLab.Fbr.DigitalInvoicing.FbrEnvironment.Production = 1 -> MasonLab.Fbr.DigitalInvoicing.FbrEnvironment
-MasonLab.Fbr.DigitalInvoicing.FbrEnvironment.Sandbox = 0 -> MasonLab.Fbr.DigitalInvoicing.FbrEnvironment
-MasonLab.Fbr.DigitalInvoicing.FbrFailureKind
-MasonLab.Fbr.DigitalInvoicing.FbrFailureKind.LocalValidation = 1 -> MasonLab.Fbr.DigitalInvoicing.FbrFailureKind
-MasonLab.Fbr.DigitalInvoicing.FbrFailureKind.None = 0 -> MasonLab.Fbr.DigitalInvoicing.FbrFailureKind
-MasonLab.Fbr.DigitalInvoicing.FbrFailureKind.Rejected = 2 -> MasonLab.Fbr.DigitalInvoicing.FbrFailureKind
-MasonLab.Fbr.DigitalInvoicing.FbrFailureKind.Transient = 4 -> MasonLab.Fbr.DigitalInvoicing.FbrFailureKind
-MasonLab.Fbr.DigitalInvoicing.FbrFailureKind.Unauthorized = 3 -> MasonLab.Fbr.DigitalInvoicing.FbrFailureKind
-MasonLab.Fbr.DigitalInvoicing.FbrFailureKind.Unexpected = 5 -> MasonLab.Fbr.DigitalInvoicing.FbrFailureKind
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.FbrResult<T>!
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.Equals(MasonLab.Fbr.DigitalInvoicing.FbrResult<T>? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.Failure.get -> MasonLab.Fbr.DigitalInvoicing.FbrFailureKind
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.Failure.init -> void
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.FbrResult() -> void
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.HttpStatus.get -> System.Net.HttpStatusCode?
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.HttpStatus.init -> void
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.Issues.get -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue!>!
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.Issues.init -> void
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.Message.get -> string?
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.Message.init -> void
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.OutcomeUnknown.get -> bool
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.RawBody.get -> string?
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.RawBody.init -> void
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.Succeeded.get -> bool
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.Value.get -> T?
-MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.Value.init -> void
-MasonLab.Fbr.DigitalInvoicing.Http.IFbrTokenProvider
-MasonLab.Fbr.DigitalInvoicing.Http.IFbrTokenProvider.GetTokenAsync(string? sellerNtnCnic, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<string!>
-MasonLab.Fbr.DigitalInvoicing.Http.StaticFbrTokenProvider
-MasonLab.Fbr.DigitalInvoicing.Http.StaticFbrTokenProvider.GetTokenAsync(string? sellerNtnCnic, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<string!>
-MasonLab.Fbr.DigitalInvoicing.Http.StaticFbrTokenProvider.StaticFbrTokenProvider(string! token) -> void
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient.GetDocTypesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient.GetHsCodesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient.GetHsUomsAsync(string! hsCode, int annexureId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrUom!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient.GetProvincesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient.GetRegistrationTypeAsync(string! registrationNo, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType!>!>!
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient.GetSaleTypeRatesAsync(System.DateOnly date, int transactionTypeId, int originationSupplierProvince, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrRate!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient.GetSroItemCodesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient.GetSroItemsAsync(System.DateOnly date, int sroId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient.GetSroScheduleAsync(int rateId, System.DateOnly date, int originationSupplierProvince, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient.GetTaxpayerStatusAsync(string! registrationNo, System.DateOnly date, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus!>!>!
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient.GetTransactionTypesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient.GetUomsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrUom!>!>!>!
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient.PostInvoiceAsync(MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice! invoice, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse!>!>!
-MasonLab.Fbr.DigitalInvoicing.IFbrDiClient.ValidateInvoiceAsync(MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice! invoice, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.FbrResult<MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse!>!>!
-MasonLab.Fbr.DigitalInvoicing.Models.BuyerRegistrationTypes
-MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType
-MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType.Deconstruct(out int DocTypeId, out string! DocDescription) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType.DocDescription.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType.DocDescription.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType.DocTypeId.get -> int
-MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType.DocTypeId.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType.FbrDocType(int DocTypeId, string! DocDescription) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode
-MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode.Deconstruct(out string! HsCode, out string! Description) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode.Description.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode.Description.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode.FbrHsCode(string! HsCode, string! Description) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode.HsCode.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode.HsCode.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.BuyerAddress.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.BuyerAddress.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.BuyerBusinessName.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.BuyerBusinessName.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.BuyerNtnCnic.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.BuyerNtnCnic.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.BuyerProvince.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.BuyerProvince.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.BuyerRegistrationType.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.BuyerRegistrationType.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.FbrInvoice() -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.InvoiceDate.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.InvoiceDate.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.InvoiceRefNo.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.InvoiceRefNo.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.InvoiceType.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.InvoiceType.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.Items.get -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem!>!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.Items.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.ScenarioId.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.ScenarioId.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.SellerAddress.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.SellerAddress.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.SellerBusinessName.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.SellerBusinessName.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.SellerNtnCnic.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.SellerNtnCnic.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.SellerProvince.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.SellerProvince.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.Discount.get -> decimal
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.Discount.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.ExtraTax.get -> decimal
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.ExtraTax.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.FbrInvoiceItem() -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.FedPayable.get -> decimal
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.FedPayable.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.FixedNotifiedValueOrRetailPrice.get -> decimal
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.FixedNotifiedValueOrRetailPrice.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.FurtherTax.get -> decimal
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.FurtherTax.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.HsCode.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.HsCode.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.ProductDescription.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.ProductDescription.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.Quantity.get -> decimal
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.Quantity.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.Rate.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.Rate.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.SalesTaxApplicable.get -> decimal
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.SalesTaxApplicable.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.SalesTaxWithheldAtSource.get -> decimal
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.SalesTaxWithheldAtSource.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.SaleType.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.SaleType.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.SroItemSerialNo.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.SroItemSerialNo.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.SroScheduleNo.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.SroScheduleNo.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.TotalValues.get -> decimal
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.TotalValues.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.UoM.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.UoM.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.ValueSalesExcludingST.get -> decimal
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.ValueSalesExcludingST.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.Dated.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.Dated.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.FbrInvoiceResponse() -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.InvoiceNumber.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.InvoiceNumber.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.IsValid.get -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.ValidationResponse.get -> MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.ValidationResponse.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.Error.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.Error.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.ErrorCode.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.ErrorCode.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.FbrItemStatus() -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.InvoiceNo.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.InvoiceNo.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.ItemSNo.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.ItemSNo.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.Status.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.Status.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.StatusCode.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.StatusCode.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince
-MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince.Deconstruct(out int StateProvinceCode, out string! StateProvinceDesc) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince.FbrProvince(int StateProvinceCode, string! StateProvinceDesc) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince.StateProvinceCode.get -> int
-MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince.StateProvinceCode.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince.StateProvinceDesc.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince.StateProvinceDesc.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRate
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrRate!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.Deconstruct(out int RateId, out string! RateDesc, out decimal RateValue) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrRate? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.FbrRate(int RateId, string! RateDesc, decimal RateValue) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.RateDesc.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.RateDesc.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.RateId.get -> int
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.RateId.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.RateValue.get -> decimal
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.RateValue.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.Deconstruct(out string? StatusCode, out string? RegistrationNo, out string? RegistrationType) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.FbrRegistrationType(string? StatusCode, string? RegistrationNo, string? RegistrationType) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.RegistrationNo.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.RegistrationNo.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.RegistrationType.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.RegistrationType.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.StatusCode.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.StatusCode.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode.Deconstruct(out int SroItemId, out string! SroItemDesc) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode.FbrSroItemCode(int SroItemId, string! SroItemDesc) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode.SroItemDesc.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode.SroItemDesc.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode.SroItemId.get -> int
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode.SroItemId.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule.Deconstruct(out int SroId, out string! SroDesc) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule.FbrSroSchedule(int SroId, string! SroDesc) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule.SroDesc.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule.SroDesc.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule.SroId.get -> int
-MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule.SroId.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus.Deconstruct(out string? StatusCode, out string? Status) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus.FbrTaxpayerStatus(string? StatusCode, string? Status) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus.IsActive.get -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus.Status.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus.Status.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus.StatusCode.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus.StatusCode.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType.Deconstruct(out int TransactionTypeId, out string! TransactionDesc) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType.FbrTransactionType(int TransactionTypeId, string! TransactionDesc) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType.TransactionDesc.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType.TransactionDesc.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType.TransactionTypeId.get -> int
-MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType.TransactionTypeId.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrUom
-MasonLab.Fbr.DigitalInvoicing.Models.FbrUom.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrUom!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrUom.Deconstruct(out int UomId, out string! Description) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrUom.Description.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrUom.Description.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrUom.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrUom? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrUom.FbrUom(int UomId, string! Description) -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrUom.UomId.get -> int
-MasonLab.Fbr.DigitalInvoicing.Models.FbrUom.UomId.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse
-MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse!
-MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.Equals(MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.Error.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.Error.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.ErrorCode.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.ErrorCode.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.FbrValidationResponse() -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.InvoiceStatuses.get -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus!>?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.InvoiceStatuses.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.Status.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.Status.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.StatusCode.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.StatusCode.init -> void
-MasonLab.Fbr.DigitalInvoicing.Models.InvoiceTypes
-MasonLab.Fbr.DigitalInvoicing.Validation.FbrErrorCodes
-MasonLab.Fbr.DigitalInvoicing.Validation.FbrInvoiceValidator
-MasonLab.Fbr.DigitalInvoicing.Validation.FbrSaleTypes
-MasonLab.Fbr.DigitalInvoicing.Validation.IssueSeverity
-MasonLab.Fbr.DigitalInvoicing.Validation.IssueSeverity.Error = 1 -> MasonLab.Fbr.DigitalInvoicing.Validation.IssueSeverity
-MasonLab.Fbr.DigitalInvoicing.Validation.IssueSeverity.Warning = 0 -> MasonLab.Fbr.DigitalInvoicing.Validation.IssueSeverity
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue!
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.Deconstruct(out string! Rule, out MasonLab.Fbr.DigitalInvoicing.Validation.IssueSeverity Severity, out string! Field, out string! Message, out string? FbrErrorCode) -> void
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.Equals(MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue? other) -> bool
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.FbrErrorCode.get -> string?
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.FbrErrorCode.init -> void
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.Field.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.Field.init -> void
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.Message.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.Message.init -> void
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.Rule.get -> string!
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.Rule.init -> void
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.Severity.get -> MasonLab.Fbr.DigitalInvoicing.Validation.IssueSeverity
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.Severity.init -> void
-MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.ValidationIssue(string! Rule, MasonLab.Fbr.DigitalInvoicing.Validation.IssueSeverity Severity, string! Field, string! Message, string? FbrErrorCode = null) -> void
+const MasonLab.Fbr.DigitalInvoicing.Application.Validators.FbrInvoiceValidator.TaxTolerance = 1 -> decimal
+const MasonLab.Fbr.DigitalInvoicing.Domain.BuyerRegistrationTypes.Registered = "Registered" -> string!
+const MasonLab.Fbr.DigitalInvoicing.Domain.BuyerRegistrationTypes.Unregistered = "Unregistered" -> string!
+const MasonLab.Fbr.DigitalInvoicing.Domain.FbrSaleTypes.Exempt = "Exempt goods" -> string!
+const MasonLab.Fbr.DigitalInvoicing.Domain.FbrSaleTypes.ReducedRate = "Goods at Reduced Rate" -> string!
+const MasonLab.Fbr.DigitalInvoicing.Domain.FbrSaleTypes.Sro297Of2023 = "Goods as per SRO.297(|)/2023" -> string!
+const MasonLab.Fbr.DigitalInvoicing.Domain.FbrSaleTypes.StandardRate = "Goods at standard rate (default)" -> string!
+const MasonLab.Fbr.DigitalInvoicing.Domain.FbrSaleTypes.ThirdSchedule = "3rd Schedule Goods" -> string!
+const MasonLab.Fbr.DigitalInvoicing.Domain.FbrSaleTypes.ZeroRate = "Goods at zero-rate" -> string!
+const MasonLab.Fbr.DigitalInvoicing.Domain.InvoiceTypes.DebitNote = "Debit Note" -> string!
+const MasonLab.Fbr.DigitalInvoicing.Domain.InvoiceTypes.SaleInvoice = "Sale Invoice" -> string!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType.Deconstruct(out int DocTypeId, out string! DocDescription) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType.DocDescription.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType.DocDescription.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType.DocTypeId.get -> int
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType.DocTypeId.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType.Equals(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType.FbrDocType(int DocTypeId, string! DocDescription) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode.Deconstruct(out string! HsCode, out string! Description) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode.Description.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode.Description.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode.Equals(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode.FbrHsCode(string! HsCode, string! Description) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode.HsCode.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode.HsCode.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.Dated.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.Dated.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.Equals(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.FbrInvoiceResponse() -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.InvoiceNumber.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.InvoiceNumber.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.IsValid.get -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.ValidationResponse.get -> MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.ValidationResponse.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.Equals(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.Error.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.Error.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.ErrorCode.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.ErrorCode.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.FbrItemStatus() -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.InvoiceNo.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.InvoiceNo.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.ItemSNo.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.ItemSNo.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.Status.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.Status.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.StatusCode.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.StatusCode.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince.Deconstruct(out int StateProvinceCode, out string! StateProvinceDesc) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince.Equals(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince.FbrProvince(int StateProvinceCode, string! StateProvinceDesc) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince.StateProvinceCode.get -> int
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince.StateProvinceCode.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince.StateProvinceDesc.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince.StateProvinceDesc.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.Deconstruct(out int RateId, out string! RateDesc, out decimal RateValue) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.Equals(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.FbrRate(int RateId, string! RateDesc, decimal RateValue) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.RateDesc.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.RateDesc.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.RateId.get -> int
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.RateId.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.RateValue.get -> decimal
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.RateValue.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.Deconstruct(out string? StatusCode, out string? RegistrationNo, out string? RegistrationType) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.Equals(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.FbrRegistrationType(string? StatusCode, string? RegistrationNo, string? RegistrationType) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.RegistrationNo.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.RegistrationNo.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.RegistrationType.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.RegistrationType.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.StatusCode.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.StatusCode.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode.Deconstruct(out int SroItemId, out string! SroItemDesc) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode.Equals(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode.FbrSroItemCode(int SroItemId, string! SroItemDesc) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode.SroItemDesc.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode.SroItemDesc.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode.SroItemId.get -> int
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode.SroItemId.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule.Deconstruct(out int SroId, out string! SroDesc) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule.Equals(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule.FbrSroSchedule(int SroId, string! SroDesc) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule.SroDesc.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule.SroDesc.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule.SroId.get -> int
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule.SroId.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus.Deconstruct(out string? StatusCode, out string? Status) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus.Equals(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus.FbrTaxpayerStatus(string? StatusCode, string? Status) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus.IsActive.get -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus.Status.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus.Status.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus.StatusCode.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus.StatusCode.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType.Deconstruct(out int TransactionTypeId, out string! TransactionDesc) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType.Equals(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType.FbrTransactionType(int TransactionTypeId, string! TransactionDesc) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType.TransactionDesc.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType.TransactionDesc.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType.TransactionTypeId.get -> int
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType.TransactionTypeId.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom.Deconstruct(out int UomId, out string! Description) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom.Description.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom.Description.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom.Equals(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom.FbrUom(int UomId, string! Description) -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom.UomId.get -> int
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom.UomId.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse!
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.Equals(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.Error.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.Error.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.ErrorCode.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.ErrorCode.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.FbrValidationResponse() -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.InvoiceStatuses.get -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus!>?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.InvoiceStatuses.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.Status.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.Status.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.StatusCode.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.StatusCode.init -> void
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient.GetDocTypesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient.GetHsCodesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient.GetHsUomsAsync(string! hsCode, int annexureId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient.GetProvincesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient.GetRegistrationTypeAsync(string! registrationNo, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType!>!>!
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient.GetSaleTypeRatesAsync(System.DateOnly date, int transactionTypeId, int originationSupplierProvince, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient.GetSroItemCodesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient.GetSroItemsAsync(System.DateOnly date, int sroId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient.GetSroScheduleAsync(int rateId, System.DateOnly date, int originationSupplierProvince, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient.GetTaxpayerStatusAsync(string! registrationNo, System.DateOnly date, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus!>!>!
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient.GetTransactionTypesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient.GetUomsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient.PostInvoiceAsync(MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice! invoice, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse!>!>!
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrDiClient.ValidateInvoiceAsync(MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice! invoice, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse!>!>!
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrTokenProvider
+MasonLab.Fbr.DigitalInvoicing.Application.IFbrTokenProvider.GetTokenAsync(string? sellerNtnCnic, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<string!>
+MasonLab.Fbr.DigitalInvoicing.Application.Validators.FbrInvoiceValidator
+MasonLab.Fbr.DigitalInvoicing.Domain.BuyerRegistrationTypes
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrEnvironment
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrEnvironment.Production = 1 -> MasonLab.Fbr.DigitalInvoicing.Domain.FbrEnvironment
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrEnvironment.Sandbox = 0 -> MasonLab.Fbr.DigitalInvoicing.Domain.FbrEnvironment
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrErrorCodes
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.BuyerAddress.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.BuyerAddress.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.BuyerBusinessName.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.BuyerBusinessName.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.BuyerNtnCnic.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.BuyerNtnCnic.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.BuyerProvince.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.BuyerProvince.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.BuyerRegistrationType.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.BuyerRegistrationType.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.Equals(MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.FbrInvoice() -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.InvoiceDate.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.InvoiceDate.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.InvoiceRefNo.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.InvoiceRefNo.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.InvoiceType.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.InvoiceType.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.Items.get -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem!>!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.Items.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.ScenarioId.get -> string?
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.ScenarioId.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.SellerAddress.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.SellerAddress.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.SellerBusinessName.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.SellerBusinessName.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.SellerNtnCnic.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.SellerNtnCnic.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.SellerProvince.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.SellerProvince.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.Discount.get -> decimal
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.Discount.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.Equals(MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.ExtraTax.get -> decimal
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.ExtraTax.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.FbrInvoiceItem() -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.FedPayable.get -> decimal
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.FedPayable.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.FixedNotifiedValueOrRetailPrice.get -> decimal
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.FixedNotifiedValueOrRetailPrice.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.FurtherTax.get -> decimal
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.FurtherTax.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.HsCode.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.HsCode.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.ProductDescription.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.ProductDescription.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.Quantity.get -> decimal
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.Quantity.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.Rate.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.Rate.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.SalesTaxApplicable.get -> decimal
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.SalesTaxApplicable.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.SalesTaxWithheldAtSource.get -> decimal
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.SalesTaxWithheldAtSource.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.SaleType.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.SaleType.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.SroItemSerialNo.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.SroItemSerialNo.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.SroScheduleNo.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.SroScheduleNo.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.TotalValues.get -> decimal
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.TotalValues.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.UoM.get -> string!
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.UoM.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.ValueSalesExcludingST.get -> decimal
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.ValueSalesExcludingST.init -> void
+MasonLab.Fbr.DigitalInvoicing.Domain.FbrSaleTypes
+MasonLab.Fbr.DigitalInvoicing.Domain.InvoiceTypes
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.FbrDiClient(System.Net.Http.HttpClient! http, Microsoft.Extensions.Options.IOptions<MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiOptions!>! options) -> void
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.GetDocTypesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.GetHsCodesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.GetHsUomsAsync(string! hsCode, int annexureId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.GetProvincesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.GetRegistrationTypeAsync(string! registrationNo, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType!>!>!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.GetSaleTypeRatesAsync(System.DateOnly date, int transactionTypeId, int originationSupplierProvince, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.GetSroItemCodesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.GetSroItemsAsync(System.DateOnly date, int sroId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.GetSroScheduleAsync(int rateId, System.DateOnly date, int originationSupplierProvince, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.GetTaxpayerStatusAsync(string! registrationNo, System.DateOnly date, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus!>!>!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.GetTransactionTypesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.GetUomsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom!>!>!>!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.PostInvoiceAsync(MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice! invoice, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse!>!>!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiClient.ValidateInvoiceAsync(MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice! invoice, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse!>!>!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiOptions
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiOptions.BaseAddress.get -> System.Uri!
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiOptions.BaseAddress.set -> void
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiOptions.Environment.get -> MasonLab.Fbr.DigitalInvoicing.Domain.FbrEnvironment
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiOptions.Environment.set -> void
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiOptions.FbrDiOptions() -> void
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiOptions.Timeout.get -> System.TimeSpan
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiOptions.Timeout.set -> void
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiOptions.ValidateBeforeSend.get -> bool
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiOptions.ValidateBeforeSend.set -> void
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.StaticFbrTokenProvider
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.StaticFbrTokenProvider.GetTokenAsync(string? sellerNtnCnic, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<string!>
+MasonLab.Fbr.DigitalInvoicing.Infrastructure.StaticFbrTokenProvider.StaticFbrTokenProvider(string! token) -> void
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind.LocalValidation = 1 -> MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind.None = 0 -> MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind.Rejected = 2 -> MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind.Transient = 4 -> MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind.Unauthorized = 3 -> MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind.Unexpected = 5 -> MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>!
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.Equals(MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.Failure.get -> MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrFailureKind
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.Failure.init -> void
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.FbrResult() -> void
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.HttpStatus.get -> System.Net.HttpStatusCode?
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.HttpStatus.init -> void
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.Issues.get -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue!>!
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.Issues.init -> void
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.Message.get -> string?
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.Message.init -> void
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.OutcomeUnknown.get -> bool
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.RawBody.get -> string?
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.RawBody.init -> void
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.Succeeded.get -> bool
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.Value.get -> T?
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.Value.init -> void
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.IssueSeverity
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.IssueSeverity.Error = 1 -> MasonLab.Fbr.DigitalInvoicing.SharedKernel.IssueSeverity
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.IssueSeverity.Warning = 0 -> MasonLab.Fbr.DigitalInvoicing.SharedKernel.IssueSeverity
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.<Clone>$() -> MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue!
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.Deconstruct(out string! Rule, out MasonLab.Fbr.DigitalInvoicing.SharedKernel.IssueSeverity Severity, out string! Field, out string! Message, out string? FbrErrorCode) -> void
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.Equals(MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue? other) -> bool
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.FbrErrorCode.get -> string?
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.FbrErrorCode.init -> void
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.Field.get -> string!
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.Field.init -> void
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.Message.get -> string!
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.Message.init -> void
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.Rule.get -> string!
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.Rule.init -> void
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.Severity.get -> MasonLab.Fbr.DigitalInvoicing.SharedKernel.IssueSeverity
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.Severity.init -> void
+MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.ValidationIssue(string! Rule, MasonLab.Fbr.DigitalInvoicing.SharedKernel.IssueSeverity Severity, string! Field, string! Message, string? FbrErrorCode = null) -> void
 Microsoft.Extensions.DependencyInjection.FbrServiceCollectionExtensions
-override MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrUom.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrUom.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrUom.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.ToString() -> string!
-override MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.Equals(object? obj) -> bool
-override MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.GetHashCode() -> int
-override MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.ToString() -> string!
-static MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.operator !=(MasonLab.Fbr.DigitalInvoicing.FbrResult<T>? left, MasonLab.Fbr.DigitalInvoicing.FbrResult<T>? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.FbrResult<T>.operator ==(MasonLab.Fbr.DigitalInvoicing.FbrResult<T>? left, MasonLab.Fbr.DigitalInvoicing.FbrResult<T>? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceItem? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoiceResponse? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrItemStatus? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrRate? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrRate? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrRate.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrRate? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrRate? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrRegistrationType? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrSroItemCode? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrSroSchedule? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrTaxpayerStatus? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrUom.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrUom? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrUom? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrUom.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrUom? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrUom? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.operator !=(MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse.operator ==(MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse? left, MasonLab.Fbr.DigitalInvoicing.Models.FbrValidationResponse? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Validation.FbrErrorCodes.Describe(string? code) -> string?
-static MasonLab.Fbr.DigitalInvoicing.Validation.FbrInvoiceValidator.HasErrors(System.Collections.Generic.IEnumerable<MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue!>! issues) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Validation.FbrInvoiceValidator.TryParsePercent(string? rate, out decimal percent) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Validation.FbrInvoiceValidator.Validate(MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice! invoice, MasonLab.Fbr.DigitalInvoicing.FbrEnvironment environment) -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue!>!
-static MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.operator !=(MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue? left, MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue? right) -> bool
-static MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue.operator ==(MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue? left, MasonLab.Fbr.DigitalInvoicing.Validation.ValidationIssue? right) -> bool
-static Microsoft.Extensions.DependencyInjection.FbrServiceCollectionExtensions.AddFbrDigitalInvoicing(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<MasonLab.Fbr.DigitalInvoicing.FbrDiOptions!>? configure = null, string? staticToken = null) -> Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!
-static readonly MasonLab.Fbr.DigitalInvoicing.Validation.FbrErrorCodes.Sales -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
-static readonly MasonLab.Fbr.DigitalInvoicing.Validation.FbrSaleTypes.RequireRetailPrice -> System.Collections.Generic.IReadOnlySet<string!>!
-static readonly MasonLab.Fbr.DigitalInvoicing.Validation.FbrSaleTypes.RequireSro -> System.Collections.Generic.IReadOnlySet<string!>!
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.ToString() -> string!
+override MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.Equals(object? obj) -> bool
+override MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.GetHashCode() -> int
+override MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.ToString() -> string!
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType.operator !=(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType.operator ==(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode.operator !=(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode.operator ==(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.operator !=(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse.operator ==(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrInvoiceResponse? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.operator !=(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus.operator ==(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrItemStatus? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince.operator !=(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince.operator ==(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.operator !=(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate.operator ==(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.operator !=(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType.operator ==(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRegistrationType? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode.operator !=(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode.operator ==(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroItemCode? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule.operator !=(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule.operator ==(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrSroSchedule? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus.operator !=(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus.operator ==(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTaxpayerStatus? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType.operator !=(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType.operator ==(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom.operator !=(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom.operator ==(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.operator !=(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse.operator ==(MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse? left, MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrValidationResponse? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Validators.FbrInvoiceValidator.HasErrors(System.Collections.Generic.IEnumerable<MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue!>! issues) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Validators.FbrInvoiceValidator.TryParsePercent(string? rate, out decimal percent) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Application.Validators.FbrInvoiceValidator.Validate(MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice! invoice, MasonLab.Fbr.DigitalInvoicing.Domain.FbrEnvironment environment) -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue!>!
+static MasonLab.Fbr.DigitalInvoicing.Domain.FbrErrorCodes.Describe(string? code) -> string?
+static MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.operator !=(MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice? left, MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice.operator ==(MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice? left, MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.operator !=(MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem? left, MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem.operator ==(MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem? left, MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoiceItem? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.operator !=(MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>? left, MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>.operator ==(MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>? left, MasonLab.Fbr.DigitalInvoicing.SharedKernel.FbrResult<T>? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.operator !=(MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue? left, MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue? right) -> bool
+static MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue.operator ==(MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue? left, MasonLab.Fbr.DigitalInvoicing.SharedKernel.ValidationIssue? right) -> bool
+static Microsoft.Extensions.DependencyInjection.FbrServiceCollectionExtensions.AddFbrDigitalInvoicing(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<MasonLab.Fbr.DigitalInvoicing.Infrastructure.FbrDiOptions!>? configure = null, string? staticToken = null) -> Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!
+static readonly MasonLab.Fbr.DigitalInvoicing.Domain.FbrErrorCodes.Sales -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+static readonly MasonLab.Fbr.DigitalInvoicing.Domain.FbrSaleTypes.RequireRetailPrice -> System.Collections.Generic.IReadOnlySet<string!>!
+static readonly MasonLab.Fbr.DigitalInvoicing.Domain.FbrSaleTypes.RequireSro -> System.Collections.Generic.IReadOnlySet<string!>!

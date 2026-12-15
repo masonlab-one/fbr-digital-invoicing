@@ -2,21 +2,21 @@
 MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer
 MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.AcceptedToken.get -> string?
 MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.AcceptedToken.init -> void
-MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.Environment.get -> MasonLab.Fbr.DigitalInvoicing.FbrEnvironment
+MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.Environment.get -> MasonLab.Fbr.DigitalInvoicing.Domain.FbrEnvironment
 MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.Environment.init -> void
 MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.FailNextCalls.get -> int
 MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.FailNextCalls.set -> void
 MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.FakeFbrServer(System.TimeProvider? timeProvider = null) -> void
-MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.Posted.get -> System.Collections.Generic.IReadOnlyDictionary<string!, MasonLab.Fbr.DigitalInvoicing.Models.FbrInvoice!>!
+MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.Posted.get -> System.Collections.Generic.IReadOnlyDictionary<string!, MasonLab.Fbr.DigitalInvoicing.Domain.FbrInvoice!>!
 MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.RegisteredTaxpayers.get -> System.Collections.Generic.ISet<string!>!
 MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.RequestBodies.get -> System.Collections.Generic.IList<string!>!
 MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.Requests.get -> System.Collections.Generic.IList<System.Net.Http.HttpRequestMessage!>!
 MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.Strict.get -> bool
 MasonLab.Fbr.DigitalInvoicing.Testing.FakeFbrServer.Strict.init -> void
 MasonLab.Fbr.DigitalInvoicing.Testing.SampleData
-static readonly MasonLab.Fbr.DigitalInvoicing.Testing.SampleData.DocTypes -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrDocType!>!
-static readonly MasonLab.Fbr.DigitalInvoicing.Testing.SampleData.HsCodes -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrHsCode!>!
-static readonly MasonLab.Fbr.DigitalInvoicing.Testing.SampleData.Provinces -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrProvince!>!
-static readonly MasonLab.Fbr.DigitalInvoicing.Testing.SampleData.Rates -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrRate!>!
-static readonly MasonLab.Fbr.DigitalInvoicing.Testing.SampleData.TransactionTypes -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrTransactionType!>!
-static readonly MasonLab.Fbr.DigitalInvoicing.Testing.SampleData.Uoms -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Models.FbrUom!>!
+static readonly MasonLab.Fbr.DigitalInvoicing.Testing.SampleData.DocTypes -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrDocType!>!
+static readonly MasonLab.Fbr.DigitalInvoicing.Testing.SampleData.HsCodes -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrHsCode!>!
+static readonly MasonLab.Fbr.DigitalInvoicing.Testing.SampleData.Provinces -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrProvince!>!
+static readonly MasonLab.Fbr.DigitalInvoicing.Testing.SampleData.Rates -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrRate!>!
+static readonly MasonLab.Fbr.DigitalInvoicing.Testing.SampleData.TransactionTypes -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrTransactionType!>!
+static readonly MasonLab.Fbr.DigitalInvoicing.Testing.SampleData.Uoms -> System.Collections.Generic.IReadOnlyList<MasonLab.Fbr.DigitalInvoicing.Application.Dtos.FbrUom!>!

@@ -28,6 +28,10 @@ A TypeScript SDK on the same conformance kit is planned.
 ## Quick start
 
 ```csharp
+using MasonLab.Fbr.DigitalInvoicing.Domain;          // FbrInvoice, FbrEnvironment
+using MasonLab.Fbr.DigitalInvoicing.SharedKernel;    // FbrResult, FbrFailureKind
+using MasonLab.Fbr.DigitalInvoicing.Qr;
+
 services.AddFbrDigitalInvoicing(o => o.Environment = FbrEnvironment.Sandbox, staticToken: pralToken);
 
 var result = await fbr.PostInvoiceAsync(invoice);

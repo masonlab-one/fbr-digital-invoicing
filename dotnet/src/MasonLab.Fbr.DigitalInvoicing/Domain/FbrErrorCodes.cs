@@ -1,4 +1,4 @@
-namespace MasonLab.Fbr.DigitalInvoicing.Validation;
+namespace MasonLab.Fbr.DigitalInvoicing.Domain;
 
 /// <summary>
 /// FBR DI sales error codes (spec v1.12), with short plain-English meanings written for this SDK.
