@@ -8,7 +8,10 @@ public API (tracked in each package's `PublicAPI.*.txt`) needs a new major versi
 ## [Unreleased]
 
 ### Added
-- .NET 11 target (`net11.0`) in all three packages. Tests now run on .NET 8, 10 and 11.
+- .NET 11 target (`net11.0`) in all three packages. Tests now run on .NET 10 and 11.
+
+### Removed
+- **Breaking:** .NET 8 is no longer a target, since its support ended on 10 November 2026. The package now targets .NET 10 and 11. `Microsoft.Extensions.Http` and `Microsoft.Extensions.Options` floors move from 8.0 to 10.0.16.
 
 ## [0.1.0-preview] - 2026-12-13
 

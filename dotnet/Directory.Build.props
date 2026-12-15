@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net10.0;net11.0</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -18,7 +18,7 @@
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/masonlab-one/fbr-digital-invoicing</PackageProjectUrl>
     <PackageReleaseNotes>https://github.com/masonlab-one/fbr-digital-invoicing/blob/main/CHANGELOG.md</PackageReleaseNotes>
-    <!-- Source Link (built into the .NET 8+ SDK), symbols and reproducible builds. -->
+    <!-- Source Link (built into the .NET SDK), symbols and reproducible builds. -->
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>
