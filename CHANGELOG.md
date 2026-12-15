@@ -8,7 +8,10 @@ public API (tracked in each package's `PublicAPI.*.txt`) needs a new major versi
 ## [Unreleased]
 
 ### Added
-- .NET 11 target (`net11.0`) in all three packages. Tests now run on .NET 8, 10 and 11.
+- .NET 11 target (`net11.0`) in all three packages. Tests now run on .NET 10 and 11.
+
+### Removed
+- **Breaking:** .NET 8 is no longer a target, since its support ended on 10 November 2026. The package now targets .NET 10 and 11. `Microsoft.Extensions.Http` and `Microsoft.Extensions.Options` floors move from 8.0 to 10.0.16.
 
 ### Changed
 - **Breaking:** `MasonLab.Fbr.DigitalInvoicing` types moved into layer namespaces. Replace the old `using` lines:
@@ -32,5 +35,5 @@ First preview. Verified offline against the conformance kit only; not yet run ag
 - Source Link, symbol packages (`.snupkg`), deterministic CI builds, package README and icon.
 - SECURITY.md, CLA.md and this changelog.
 
-[Unreleased]: https://github.com/masonlab-one/fbr-digital-invoicing/compare/v0.1.0-preview...HEAD
-[0.1.0-preview]: https://github.com/masonlab-one/fbr-digital-invoicing/releases/tag/v0.1.0-preview
+[Unreleased]: https://github.com/masonlab-one/fbr-invoicing/compare/v0.1.0-preview...HEAD
+[0.1.0-preview]: https://github.com/masonlab-one/fbr-invoicing/releases/tag/v0.1.0-preview
