@@ -1,24 +1,6 @@
 using System.Net;
-using MasonLab.Fbr.DigitalInvoicing.Validation;
 
-namespace MasonLab.Fbr.DigitalInvoicing;
-
-/// <summary>Why a call did not produce a usable value.</summary>
-public enum FbrFailureKind
-{
-    /// <summary>The call succeeded.</summary>
-    None,
-    /// <summary>The local validator rejected the invoice; nothing was sent.</summary>
-    LocalValidation,
-    /// <summary>FBR answered and said the invoice is invalid (status "01").</summary>
-    Rejected,
-    /// <summary>401: token missing, expired, or not valid for this seller.</summary>
-    Unauthorized,
-    /// <summary>5xx, timeout or network error. For posts the outcome is unknown: reconcile before resending.</summary>
-    Transient,
-    /// <summary>Any other unexpected HTTP status or unreadable body.</summary>
-    Unexpected,
-}
+namespace MasonLab.Fbr.DigitalInvoicing.SharedKernel;
 
 /// <summary>Result of an FBR call. Never throws for FBR-side failures.</summary>
 public sealed record FbrResult<T>

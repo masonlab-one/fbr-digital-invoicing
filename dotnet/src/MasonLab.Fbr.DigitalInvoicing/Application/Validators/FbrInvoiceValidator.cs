@@ -1,8 +1,9 @@
+using MasonLab.Fbr.DigitalInvoicing.SharedKernel;
+using MasonLab.Fbr.DigitalInvoicing.Domain;
 using System.Globalization;
 using System.Text.RegularExpressions;
-using MasonLab.Fbr.DigitalInvoicing.Models;
 
-namespace MasonLab.Fbr.DigitalInvoicing.Validation;
+namespace MasonLab.Fbr.DigitalInvoicing.Application.Validators;
 
 /// <summary>
 /// Offline checks for the mistakes FBR rejects most often. Passing these does not

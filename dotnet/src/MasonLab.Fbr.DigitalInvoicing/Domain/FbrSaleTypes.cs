@@ -1,4 +1,4 @@
-namespace MasonLab.Fbr.DigitalInvoicing.Validation;
+namespace MasonLab.Fbr.DigitalInvoicing.Domain;
 
 /// <summary>Sale type descriptions used in FBR's sandbox scenarios (spec v1.12).</summary>
 public static class FbrSaleTypes
